@@ -1,4 +1,6 @@
 'use client'
+export const dynamic = 'force-dynamic';
+
 import AppCTA from "@/components/sections/AppCTA";
 import Categories from "@/components/sections/Categories";
 import Hero from "@/components/sections/Hero";

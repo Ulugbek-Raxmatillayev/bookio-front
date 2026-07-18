@@ -1,4 +1,5 @@
-'use client';
+'use client'
+export const dynamic = 'force-dynamic';
 
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, BriefcaseBusiness, Eye, EyeOff, Lock, Phone, Store, UserRound } from 'lucide-react';
