@@ -5,8 +5,10 @@ import { useState } from 'react'
 import { BsApple, BsGooglePlay } from 'react-icons/bs';
 import { IoIosPhonePortrait } from 'react-icons/io';
 import { IoPhonePortrait } from 'react-icons/io5';
+import {useTranslations} from 'next-intl'
 
 export default function AppCTA() {
+  const t = useTranslations("AppCTA");
   return (
     <section className={'px-4 pt-6 mb-[32px] md:px-8 md:pt-8'}>
       <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#1A3A6B] to-[#2B7AEC] p-8 flex flex-col items-center justify-between gap-6 md:flex-row md:p-16 lg:p-[60px_64px] lg:gap-12">
@@ -19,17 +21,21 @@ export default function AppCTA() {
             backgroundColor: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)',
             borderRadius: '30px', padding: '6px 16px', marginBottom: '24px',
           }}>
-            <span className='flex justify-center items-center gap-2' style={{ fontSize: '13px', fontWeight: 600, color: 'rgba(255,255,255,0.85)' }}><IoIosPhonePortrait/> Mobile app available</span>
+            <span className='flex justify-center items-center gap-2' style={{ fontSize: '13px', fontWeight: 600, color: 'rgba(255,255,255,0.85)' }}><IoIosPhonePortrait/> {t("badge")}</span>
           </div>
           <h2 data-aos="fade-right" data-aos-delay="200" className="text-[28px] md:text-[36px] font-semibold text-white m-0 tracking-[-0.6px]">
-            Ready to book?<br />Download our mobile app
+            {t("title")}
+<br />
+{t("title2")}
           </h2>
           <p data-aos="fade-right" data-aos-delay="300" className="text-[17px] text-[rgba(255,255,255,0.72)] margin-[0_0_36px] max-w-[460px] leading-[1.6]">
-            Book any service, any time — directly from your phone. Available on iOS and Android with offline support.
+            {t("description")}
           </p>
           <div data-aos="fade-right" data-aos-delay="400" className="flex gap-4 flex-col md:flex-wrap">
-            <StoreBtn icon={<BsApple color='white' />} line1="Download on the" line2="App Store" />
-            <StoreBtn icon={<BsGooglePlay color='white' />} line1="Get it on" line2="Google Play" />
+            <StoreBtn icon={<BsApple color='white' />} line1={t("appStore.line1")}
+    line2={t("appStore.line2")}/>
+            <StoreBtn icon={<BsGooglePlay color='white' />} line1={t("googlePlay.line1")}
+    line2={t("googlePlay.line2")} />
           </div>
         </div>
 
@@ -67,6 +73,7 @@ function StoreBtn({ icon, line1, line2 }: { icon: React.ReactNode; line1: string
 }
 
 function PhoneMockup() {
+    const t = useTranslations("AppCTA");
   return (
     <div style={{
       width: '240px',
@@ -87,12 +94,12 @@ function PhoneMockup() {
         backgroundColor: 'rgba(255,255,255,0.15)', borderRadius: '10px',
         padding: '10px 12px', fontSize: '12px', color: 'rgba(255,255,255,0.5)',
       }}>
-        🔍  Search venues...
+        🔍  {t("phone.search")}
       </div>
       {[
-        { g: 'linear-gradient(135deg,#DBEAFE,#BFDBFE)', emoji: '🏟️', name: 'Milliy Stadium' },
-        { g: 'linear-gradient(135deg,#D1FAE5,#A7F3D0)', emoji: '🦷', name: 'SmilePro Dental' },
-        { g: 'linear-gradient(135deg,#FEF3C7,#FDE68A)', emoji: '🍣', name: 'Sakura Garden' },
+        { g: 'linear-gradient(135deg,#DBEAFE,#BFDBFE)', emoji: '🏟️', name: t("phone.stadium.name") },
+        { g: 'linear-gradient(135deg,#D1FAE5,#A7F3D0)', emoji: '🦷', name: t("phone.dentistry.name") },
+        { g: 'linear-gradient(135deg,#FEF3C7,#FDE68A)', emoji: '🍣', name: t("phone.restaurant.name") },
       ].map(c => (
         <div key={c.name} style={{
           background: 'rgba(255,255,255,0.1)', borderRadius: '10px', padding: '10px',
@@ -101,7 +108,7 @@ function PhoneMockup() {
           <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: c.g, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px', flexShrink: 0 }}>{c.emoji}</div>
           <div>
             <div style={{ fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.85)' }}>{c.name}</div>
-            <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.45)', marginTop: '2px' }}>⭐ 4.8 · Tashkent</div>
+            <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.45)', marginTop: '2px' }}>{t("phone.stadium.location")}</div>
           </div>
         </div>
       ))}
@@ -110,7 +117,7 @@ function PhoneMockup() {
         padding: '10px', textAlign: 'center',
         fontSize: '13px', fontWeight: 700, color: '#FFFFFF', marginTop: '4px',
       }}>
-        Book Now
+        {t("phone.bookNow")}
       </div>
     </div>
   )

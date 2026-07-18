@@ -1,14 +1,42 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from "next-intl";
 
-const links = {
-  Company: ['About Us', 'Careers', 'Blog', 'Press'],
-  Services: ['Stadiums', 'Restaurants', 'Dentistry', 'Gym', 'Beauty', 'Spa'],
-  Support: ['Help Center', 'Contact Us', 'Privacy Policy', 'Terms of Service'],
-}
 
 export default function Footer() {
+  const t = useTranslations("Footer");
+  const links = [
+  {
+    title: t("company"),
+    items: [
+      t("links.about"),
+      t("links.careers"),
+      t("links.blog"),
+      t("links.press"),
+    ],
+  },
+  {
+    title: t("services"),
+    items: [
+      t("links.stadiums"),
+      t("links.restaurants"),
+      t("links.dentistry"),
+      t("links.gym"),
+      t("links.beauty"),
+      t("links.spa"),
+    ],
+  },
+  {
+    title: t("support"),
+    items: [
+      t("links.helpCenter"),
+      t("links.contact"),
+      t("links.privacy"),
+      t("links.terms"),
+    ],
+  },
+];
   return (
     <footer className="bg-[#1A3A6B] px-4 py-8 text-white md:px-6 md:py-10 lg:px-8 lg:py-12">
       <div className="mx-auto max-w-[1440px] px-4 py-8 md:px-6 md:py-10 lg:px-10 lg:py-[60px]">
@@ -22,7 +50,7 @@ export default function Footer() {
               Book.<span className="text-[#60A5FA]">io</span>
             </div>
             <p className="mx-auto max-w-[280px] text-sm leading-relaxed text-[#94A3B8] sm:mx-0 md:text-[15px]">
-              The all-in-one booking platform for stadiums, restaurants, clinics, gyms, salons, and 100+ services across Central Asia.
+              {t("description")}
             </p>
             {/* Social icons */}
             <div className="mt-6 flex justify-center gap-3 sm:justify-start">
@@ -38,24 +66,23 @@ export default function Footer() {
           </div>
 
           {/* Link columns */}
-          {Object.entries(links).map(([title, items]) => (
-            <div key={title} className="text-center sm:text-left">
-              <h4 className="mb-4 text-xs font-bold uppercase tracking-wider text-[#94A3B8] md:mb-5 md:text-sm">
-                {title}
-              </h4>
-              <ul className="flex flex-col gap-2 md:gap-2.5">
-                {items.map((item) => (
-                  <FooterLink key={item} label={item} />
-                ))}
-              </ul>
-            </div>
-          ))}
+          {links.map((group) => (
+  <div key={group.title}>
+    <h4>{group.title}</h4>
+
+    <ul>
+      {group.items.map((item) => (
+        <FooterLink key={item} label={item} />
+      ))}
+    </ul>
+  </div>
+))}
         </div>
 
         {/* Bottom strip */}
         <div className="mt-8 flex flex-col items-center gap-4 border-t border-white/10 pt-6 md:mt-10 md:flex-row md:justify-between md:gap-3 md:pt-6 lg:mt-12 lg:pt-8">
           <span className="text-center text-xs text-[#64748B] md:text-left md:text-sm">
-            © 2026 Omnibook. All rights reserved.
+            {t("description")}
           </span>
           <div className="flex flex-col items-center gap-2 text-center text-xs text-[#64748B] sm:flex-row sm:gap-4 md:text-sm">
             <span className="flex items-center gap-1.5">

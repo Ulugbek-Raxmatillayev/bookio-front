@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import Sidebar from '@/components/layouts/Sidebar'
 import TopBar from '@/components/layouts/TopBar'
 import { CalendarCheck, TrendingUp, Clock, DollarSign, Plus, Eye, X, ArrowUpRight, ArrowDownRight } from 'lucide-react'
@@ -17,20 +18,21 @@ const BOOKINGS = [
   { id: 5, service: 'Gym Daily Pass', org: 'FitZone Gym', date: 'Jul 15, 2026', time: '6:00 AM', status: 'upcoming', price: '50,000', color: '#2B7AEC' },
 ]
 
-const STATUS_CONFIG = {
-  upcoming: { label: 'Upcoming', bg: '#EFF6FF', color: '#2B7AEC' },
-  completed: { label: 'Completed', bg: '#F0FDF4', color: '#27AE60' },
-  cancelled: { label: 'Cancelled', bg: '#FEF2F2', color: '#EF4444' },
-}
-
 export default function UserDashboard({ navigate }: Props) {
+  const t = useTranslations('Dashboard.user')
   const [activePage] = useState('dashboard')
 
+  const statusConfig = {
+    upcoming: { label: t('upcoming'), bg: '#EFF6FF', color: '#2B7AEC' },
+    completed: { label: t('completed'), bg: '#F0FDF4', color: '#27AE60' },
+    cancelled: { label: t('cancelled'), bg: '#FEF2F2', color: '#EF4444' },
+  }
+
   const stats = [
-    { label: 'Total Bookings', value: '24', change: '+12%', up: true, icon: CalendarCheck, color: '#2B7AEC' },
-    { label: 'Active Bookings', value: '3', change: '+2', up: true, icon: TrendingUp, color: '#27AE60' },
-    { label: 'Upcoming', value: 'Jul 12', change: '10:00 AM', up: true, icon: Clock, color: '#F59E0B' },
-    { label: 'Total Spent', value: '1.2M', change: '-3%', up: false, icon: DollarSign, color: '#8B5CF6' },
+    { label: t('totalBookings'), value: '24', change: '+12%', up: true, icon: CalendarCheck, color: '#2B7AEC' },
+    { label: t('activeBookings'), value: '3', change: '+2', up: true, icon: TrendingUp, color: '#27AE60' },
+    { label: t('upcoming'), value: 'Jul 12', change: '10:00 AM', up: true, icon: Clock, color: '#F59E0B' },
+    { label: t('totalSpent'), value: '1.2M', change: '-3%', up: false, icon: DollarSign, color: '#8B5CF6' },
   ]
 
   return (
@@ -39,10 +41,10 @@ export default function UserDashboard({ navigate }: Props) {
 
       <div className="flex-1 lg:ml-72 min-w-0">
         <TopBar
-          title="Dashboard"
-          subtitle="Welcome back, Alex!"
+          title={t('title')}
+          subtitle={t('welcome')}
           navigate={navigate}
-          breadcrumbs={['Home', 'Dashboard']}
+          breadcrumbs={[t('home'), t('title')]}
         />
 
         <div className="p-6 space-y-6">
@@ -79,11 +81,11 @@ export default function UserDashboard({ navigate }: Props) {
           <div className="flex gap-3 flex-wrap">
             <button className="flex items-center gap-2 px-5 h-11 rounded-xl font-semibold text-sm text-white transition-all hover:scale-[1.02] active:scale-[0.95]"
               style={{ background: '#27AE60', boxShadow: '0 4px 12px rgba(39,174,96,0.3)' }}>
-              <Plus size={18} /> Book Now
+              <Plus size={18} /> {t('bookNow')}
             </button>
             <button className="flex items-center gap-2 px-5 h-11 rounded-xl font-semibold text-sm border transition-all hover:bg-gray-50"
               style={{ borderColor: '#E2E8F0', color: '#1A3A6B' }}>
-              <Eye size={18} /> View All Bookings
+              <Eye size={18} /> {t('viewAllBookings')}
             </button>
           </div>
 
@@ -91,18 +93,18 @@ export default function UserDashboard({ navigate }: Props) {
           <div className="bg-white rounded-2xl border overflow-hidden" style={{ borderColor: '#E2E8F0' }}>
             <div className="flex items-center justify-between px-6 py-4 border-b" style={{ borderColor: '#E2E8F0' }}>
               <div>
-                <h3 className="font-semibold text-base" style={{ color: '#1A3A6B' }}>Recent Bookings</h3>
-                <p className="text-xs mt-0.5" style={{ color: '#64748B' }}>Your latest service bookings</p>
+                <h3 className="font-semibold text-base" style={{ color: '#1A3A6B' }}>{t('recentBookings')}</h3>
+                <p className="text-xs mt-0.5" style={{ color: '#64748B' }}>{t('recentBookingsDescription')}</p>
               </div>
               <button className="text-sm font-medium transition-colors hover:opacity-80" style={{ color: '#2B7AEC' }}>
-                View All →
+                {t('viewAll')} →
               </button>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
                   <tr style={{ background: '#F8FAFC' }}>
-                    {['Service', 'Date', 'Time', 'Status', 'Price', 'Action'].map(h => (
+                    {[t('service'), t('date'), t('time'), t('status'), t('price'), t('action')].map(h => (
                       <th key={h} className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide"
                         style={{ color: '#64748B' }}>{h}</th>
                     ))}
@@ -110,7 +112,7 @@ export default function UserDashboard({ navigate }: Props) {
                 </thead>
                 <tbody>
                   {BOOKINGS.map((b) => {
-                    const st = STATUS_CONFIG[b.status as keyof typeof STATUS_CONFIG]
+                    const st = statusConfig[b.status as keyof typeof statusConfig]
                     return (
                       <tr key={b.id} className="border-t hover:bg-gray-50 transition-colors"
                         style={{ borderColor: '#E2E8F0' }}>
@@ -147,7 +149,7 @@ export default function UserDashboard({ navigate }: Props) {
             </div>
             <div className="px-6 py-4 border-t flex justify-center" style={{ borderColor: '#E2E8F0' }}>
               <button className="text-sm font-medium" style={{ color: '#2B7AEC' }}>
-                View All Bookings →
+                {t('viewAllBookings')} →
               </button>
             </div>
           </div>
@@ -155,9 +157,9 @@ export default function UserDashboard({ navigate }: Props) {
           {/* Upcoming + Recommendations */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div className="bg-white rounded-2xl border p-5 col-span-1" style={{ borderColor: '#E2E8F0' }}>
-              <h3 className="font-semibold text-sm mb-4" style={{ color: '#1A3A6B' }}>Next Booking</h3>
+              <h3 className="font-semibold text-sm mb-4" style={{ color: '#1A3A6B' }}>{t('nextBooking')}</h3>
               <div className="p-4 rounded-xl" style={{ background: 'linear-gradient(135deg, #EFF6FF, #DBEAFE)' }}>
-                <div className="text-xs font-medium mb-1" style={{ color: '#2B7AEC' }}>UPCOMING</div>
+                <div className="text-xs font-medium mb-1" style={{ color: '#2B7AEC' }}>{t('upcoming').toUpperCase()}</div>
                 <div className="font-bold text-base mb-1" style={{ color: '#1A3A6B' }}>Tennis Court A</div>
                 <div className="text-sm mb-3" style={{ color: '#64748B' }}>Bunyodkor Stadium</div>
                 <div className="flex items-center gap-2 text-sm" style={{ color: '#1A3A6B' }}>
@@ -167,19 +169,19 @@ export default function UserDashboard({ navigate }: Props) {
                 <div className="mt-3 pt-3 border-t flex items-center justify-between" style={{ borderColor: '#BFDBFE' }}>
                   <span className="text-sm font-semibold" style={{ color: '#1A3A6B' }}>150,000 UZS</span>
                   <button className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white"
-                    style={{ background: '#2B7AEC' }}>View Details</button>
+                    style={{ background: '#2B7AEC' }}>{t('viewDetails')}</button>
                 </div>
               </div>
             </div>
 
             <div className="bg-white rounded-2xl border p-5 col-span-2" style={{ borderColor: '#E2E8F0' }}>
-              <h3 className="font-semibold text-sm mb-4" style={{ color: '#1A3A6B' }}>Recommended Services</h3>
+              <h3 className="font-semibold text-sm mb-4" style={{ color: '#1A3A6B' }}>{t('recommendedServices')}</h3>
               <div className="grid grid-cols-2 gap-3">
                 {[
-                  { name: 'Yoga Class', org: 'FitZone Gym', price: '80,000', badge: '⭐ 4.9' },
-                  { name: 'Hair Styling', org: 'Beauty Lounge', price: '120,000', badge: '🔥 Hot' },
-                  { name: 'Pool Access', org: 'Aqua Club', price: '60,000', badge: '✨ New' },
-                  { name: 'Dental Clean', org: 'Dental Pro', price: '95,000', badge: '⭐ 4.8' },
+                  { name: t('recommendations.yoga'), org: 'FitZone Gym', price: '80,000', badge: '⭐ 4.9' },
+                  { name: t('recommendations.hair'), org: 'Beauty Lounge', price: '120,000', badge: `🔥 ${t('hot')}` },
+                  { name: t('recommendations.pool'), org: 'Aqua Club', price: '60,000', badge: `✨ ${t('new')}` },
+                  { name: t('recommendations.dental'), org: 'Dental Pro', price: '95,000', badge: '⭐ 4.8' },
                 ].map(r => (
                   <div key={r.name} className="p-3 rounded-xl border transition-all hover:border-blue-200 hover:shadow-sm cursor-pointer"
                     style={{ borderColor: '#E2E8F0' }}>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import Sidebar from '@/components/layouts/Sidebar'
 import TopBar from '@/components/layouts/TopBar'
 import {
@@ -19,22 +20,21 @@ const STAFF = [
   { id: 6, name: 'Sherzod Nazarov', email: 'sherzod@omnibook.uz', role: 'Staff', org: 'Dental Pro', status: 'pending', joined: 'Jul 1, 2026', initials: 'SN' },
 ]
 
-const STATUS_CONFIG = {
-  active: { label: 'Active', bg: '#F0FDF4', color: '#27AE60', dot: '#27AE60' },
-  inactive: { label: 'Inactive', bg: '#FEF2F2', color: '#EF4444', dot: '#EF4444' },
-  pending: { label: 'Pending', bg: '#FFFBEB', color: '#F59E0B', dot: '#F59E0B' },
-}
-
-const ROLE_COLORS = {
-  Admin: { bg: '#EEF2FF', color: '#4F46E5' },
-  Manager: { bg: '#F0F7FF', color: '#2B7AEC' },
-  Staff: { bg: '#F8FAFC', color: '#64748B' },
-}
-
 export default function StaffManagement({ navigate }: Props) {
+  const t = useTranslations('Dashboard.staff')
   const [showModal, setShowModal] = useState(false)
   const [view, setView] = useState<'table' | 'grid'>('table')
   const [search, setSearch] = useState('')
+  const statusConfig = {
+    active: { label: t('active'), bg: '#F0FDF4', color: '#27AE60', dot: '#27AE60' },
+    inactive: { label: t('inactive'), bg: '#FEF2F2', color: '#EF4444', dot: '#EF4444' },
+    pending: { label: t('pending'), bg: '#FFFBEB', color: '#F59E0B', dot: '#F59E0B' },
+  }
+  const roleColors = {
+    Admin: { label: t('admin'), bg: '#EEF2FF', color: '#4F46E5' },
+    Manager: { label: t('manager'), bg: '#F0F7FF', color: '#2B7AEC' },
+    Staff: { label: t('staff'), bg: '#F8FAFC', color: '#64748B' },
+  }
 
   const filtered = STAFF.filter(s =>
     s.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -48,18 +48,18 @@ export default function StaffManagement({ navigate }: Props) {
 
       <div className="flex-1 lg:ml-72 min-w-0">
         <TopBar
-          title="Staff Management"
+          title={t('title')}
           navigate={navigate}
-          breadcrumbs={['Home', 'Business', 'Staff Management']}
+          breadcrumbs={[t('home'), t('business'), t('title')]}
         />
 
         <div className="p-6 space-y-6">
           {/* Stats row */}
           <div className="grid grid-cols-3 gap-4">
             {[
-              { label: 'Total Staff', value: '6', icon: Users, color: '#2B7AEC' },
-              { label: 'Active', value: '3', icon: UserCheck, color: '#27AE60' },
-              { label: 'Pending Invites', value: '2', icon: Clock, color: '#F59E0B' },
+              { label: t('totalStaff'), value: '6', icon: Users, color: '#2B7AEC' },
+              { label: t('active'), value: '3', icon: UserCheck, color: '#27AE60' },
+              { label: t('pendingInvites'), value: '2', icon: Clock, color: '#F59E0B' },
             ].map(s => {
               const Icon = s.icon
               return (
@@ -84,19 +84,19 @@ export default function StaffManagement({ navigate }: Props) {
               <div className="flex items-center gap-2 px-4 h-10 rounded-xl border flex-1 max-w-xs"
                 style={{ borderColor: '#E2E8F0', background: '#FFFFFF' }}>
                 <Search size={16} style={{ color: '#64748B' }} />
-                <input placeholder="Search staff..." value={search} onChange={e => setSearch(e.target.value)}
+                <input placeholder={t('searchStaff')} value={search} onChange={e => setSearch(e.target.value)}
                   className="flex-1 bg-transparent text-sm outline-none" style={{ color: '#1A3A6B' }} />
               </div>
               <select className="h-10 px-3 rounded-xl border text-sm outline-none"
                 style={{ borderColor: '#E2E8F0', color: '#64748B' }}>
-                <option>All Roles</option>
-                <option>Admin</option>
-                <option>Manager</option>
-                <option>Staff</option>
+                <option>{t('allRoles')}</option>
+                <option>{t('admin')}</option>
+                <option>{t('manager')}</option>
+                <option>{t('staff')}</option>
               </select>
               <select className="h-10 px-3 rounded-xl border text-sm outline-none hidden sm:block"
                 style={{ borderColor: '#E2E8F0', color: '#64748B' }}>
-                <option>All Organizations</option>
+                <option>{t('allOrganizations')}</option>
                 <option>Bunyodkor Stadium</option>
                 <option>Sushi House</option>
                 <option>Dental Pro</option>
@@ -123,7 +123,7 @@ export default function StaffManagement({ navigate }: Props) {
               <button onClick={() => setShowModal(true)}
                 className="flex items-center gap-2 px-4 h-10 rounded-xl text-sm font-semibold text-white transition-all hover:scale-[1.02]"
                 style={{ background: '#27AE60', boxShadow: '0 4px 12px rgba(39,174,96,0.3)' }}>
-                <Plus size={16} /> Add Staff
+                <Plus size={16} /> {t('addStaff')}
               </button>
             </div>
           </div>
@@ -135,7 +135,7 @@ export default function StaffManagement({ navigate }: Props) {
                 <table className="w-full">
                   <thead>
                     <tr style={{ background: '#F8FAFC' }}>
-                      {['Name', 'Email', 'Role', 'Organization', 'Status', 'Joined', 'Actions'].map(h => (
+                      {[t('name'), t('email'), t('role'), t('organization'), t('status'), t('joined'), t('actions')].map(h => (
                         <th key={h} className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide"
                           style={{ color: '#64748B' }}>{h}</th>
                       ))}
@@ -143,8 +143,8 @@ export default function StaffManagement({ navigate }: Props) {
                   </thead>
                   <tbody>
                     {filtered.map(s => {
-                      const st = STATUS_CONFIG[s.status as keyof typeof STATUS_CONFIG]
-                      const rc = ROLE_COLORS[s.role as keyof typeof ROLE_COLORS]
+                      const st = statusConfig[s.status as keyof typeof statusConfig]
+                      const rc = roleColors[s.role as keyof typeof roleColors]
                       return (
                         <tr key={s.id} className="border-t hover:bg-gray-50 transition-colors"
                           style={{ borderColor: '#E2E8F0' }}>
@@ -158,7 +158,7 @@ export default function StaffManagement({ navigate }: Props) {
                           <td className="px-5 py-4 text-sm" style={{ color: '#64748B' }}>{s.email}</td>
                           <td className="px-5 py-4">
                             <span className="px-2.5 py-1 rounded-full text-xs font-semibold"
-                              style={{ background: rc.bg, color: rc.color }}>{s.role}</span>
+                              style={{ background: rc.bg, color: rc.color }}>{rc.label}</span>
                           </td>
                           <td className="px-5 py-4 text-sm" style={{ color: '#64748B' }}>{s.org}</td>
                           <td className="px-5 py-4">
@@ -194,8 +194,8 @@ export default function StaffManagement({ navigate }: Props) {
           {view === 'grid' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {filtered.map(s => {
-                const st = STATUS_CONFIG[s.status as keyof typeof STATUS_CONFIG]
-                const rc = ROLE_COLORS[s.role as keyof typeof ROLE_COLORS]
+                const st = statusConfig[s.status as keyof typeof statusConfig]
+                const rc = roleColors[s.role as keyof typeof roleColors]
                 return (
                   <div key={s.id} className="bg-white rounded-2xl border p-5 transition-all hover:shadow-md hover:-translate-y-0.5"
                     style={{ borderColor: '#E2E8F0' }}>
@@ -216,25 +216,25 @@ export default function StaffManagement({ navigate }: Props) {
                     </div>
                     <div className="space-y-2 text-sm" style={{ color: '#64748B' }}>
                       <div className="flex items-center justify-between">
-                        <span>Role</span>
+                        <span>{t('role')}</span>
                         <span className="px-2 py-0.5 rounded-full text-xs font-semibold"
-                          style={{ background: rc.bg, color: rc.color }}>{s.role}</span>
+                          style={{ background: rc.bg, color: rc.color }}>{rc.label}</span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span>Organization</span>
+                        <span>{t('organization')}</span>
                         <span className="font-medium text-xs" style={{ color: '#1A3A6B' }}>{s.org}</span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span>Joined</span>
+                        <span>{t('joined')}</span>
                         <span className="text-xs">{s.joined}</span>
                       </div>
                     </div>
                     <div className="flex gap-2 mt-4 pt-4 border-t" style={{ borderColor: '#E2E8F0' }}>
                       <button className="flex-1 h-8 rounded-lg text-xs font-medium border transition-all hover:bg-gray-50"
-                        style={{ borderColor: '#E2E8F0', color: '#1A3A6B' }}>Edit</button>
+                        style={{ borderColor: '#E2E8F0', color: '#1A3A6B' }}>{t('edit')}</button>
                       {s.status === 'pending' && (
                         <button className="flex-1 h-8 rounded-lg text-xs font-medium transition-all hover:opacity-90"
-                          style={{ background: '#FFFBEB', color: '#F59E0B' }}>Resend</button>
+                          style={{ background: '#FFFBEB', color: '#F59E0B' }}>{t('resend')}</button>
                       )}
                       <button className="h-8 w-8 rounded-lg flex items-center justify-center transition-all hover:bg-red-50"
                         style={{ color: '#EF4444' }}><Trash2 size={13} /></button>
@@ -254,36 +254,16 @@ export default function StaffManagement({ navigate }: Props) {
 }
 
 function AddStaffModal({ onClose }: { onClose: () => void }) {
+  const t = useTranslations('Dashboard.staff')
   const [focused, setFocused] = useState<string | null>(null)
-
-  const Field = ({ label, icon, type = 'text', placeholder }: {
-    label: string; icon: React.ReactNode; type?: string; placeholder: string
-  }) => (
-    <div>
-      <label className="block text-xs font-semibold mb-1.5" style={{ color: '#1A3A6B' }}>{label}</label>
-      <div className="relative">
-        <div className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: focused === label ? '#2B7AEC' : '#64748B' }}>
-          {icon}
-        </div>
-        <input type={type} placeholder={placeholder}
-          onFocus={() => setFocused(label)} onBlur={() => setFocused(null)}
-          className="w-full h-11 pl-9 pr-3 rounded-xl text-sm outline-none transition-all"
-          style={{
-            border: `2px solid ${focused === label ? '#2B7AEC' : '#E2E8F0'}`,
-            boxShadow: focused === label ? '0 0 0 3px rgba(43,122,236,0.1)' : 'none',
-            color: '#1A3A6B',
-          }} />
-      </div>
-    </div>
-  )
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
       <div className="animate-slide-up bg-white rounded-3xl shadow-2xl w-full max-w-[500px] overflow-hidden">
         <div className="flex items-center justify-between px-8 pt-8 pb-5 border-b" style={{ borderColor: '#E2E8F0' }}>
           <div>
-            <h2 className="text-xl font-bold" style={{ color: '#1A3A6B' }}>Add Team Member</h2>
-            <p className="text-sm mt-0.5" style={{ color: '#64748B' }}>Invite a new staff member to your organization</p>
+            <h2 className="text-xl font-bold" style={{ color: '#1A3A6B' }}>{t('addTeamMember')}</h2>
+            <p className="text-sm mt-0.5" style={{ color: '#64748B' }}>{t('inviteDescription')}</p>
           </div>
           <button onClick={onClose}
             className="w-9 h-9 rounded-xl flex items-center justify-center transition-all hover:bg-gray-100">
@@ -292,17 +272,17 @@ function AddStaffModal({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="px-8 py-6 space-y-4">
-          <Field label="Full Name" icon={<Users size={16} />} placeholder="e.g. Amir Karimov" />
-          <Field label="Email" icon={<Mail size={16} />} type="email" placeholder="e.g. amir@company.com" />
+          <StaffField label={t('fullName')} icon={<Users size={16} />} placeholder={t('nameExample')} focused={focused} setFocused={setFocused} />
+          <StaffField label={t('email')} icon={<Mail size={16} />} type="email" placeholder={t('emailExample')} focused={focused} setFocused={setFocused} />
 
           <div>
-            <label className="block text-xs font-semibold mb-1.5" style={{ color: '#1A3A6B' }}>Role</label>
+            <label className="block text-xs font-semibold mb-1.5" style={{ color: '#1A3A6B' }}>{t('role')}</label>
             <div className="relative">
               <select className="w-full h-11 pl-4 pr-8 rounded-xl text-sm outline-none appearance-none"
                 style={{ border: '2px solid #E2E8F0', color: '#1A3A6B' }}>
-                <option>Admin</option>
-                <option>Manager</option>
-                <option>Staff</option>
+                <option>{t('admin')}</option>
+                <option>{t('manager')}</option>
+                <option>{t('staff')}</option>
               </select>
               <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 style={{ color: '#64748B' }} />
@@ -310,7 +290,7 @@ function AddStaffModal({ onClose }: { onClose: () => void }) {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1.5" style={{ color: '#1A3A6B' }}>Assigned Organization</label>
+            <label className="block text-xs font-semibold mb-1.5" style={{ color: '#1A3A6B' }}>{t('assignedOrganization')}</label>
             <div className="relative">
               <select className="w-full h-11 pl-4 pr-8 rounded-xl text-sm outline-none appearance-none"
                 style={{ border: '2px solid #E2E8F0', color: '#1A3A6B' }}>
@@ -324,13 +304,13 @@ function AddStaffModal({ onClose }: { onClose: () => void }) {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1.5" style={{ color: '#1A3A6B' }}>Password</label>
+            <label className="block text-xs font-semibold mb-1.5" style={{ color: '#1A3A6B' }}>{t('password')}</label>
             <div className="flex gap-2">
-              <input type="text" placeholder="Auto-generated or set manually"
+              <input type="text" placeholder={t('passwordHint')}
                 className="flex-1 h-11 px-4 rounded-xl text-sm outline-none"
                 style={{ border: '2px solid #E2E8F0', color: '#1A3A6B' }} />
               <button className="h-11 px-4 rounded-xl text-sm font-medium border transition-all hover:bg-gray-50"
-                style={{ borderColor: '#E2E8F0', color: '#64748B' }}>Generate</button>
+                style={{ borderColor: '#E2E8F0', color: '#64748B' }}>{t('generate')}</button>
             </div>
           </div>
         </div>
@@ -339,15 +319,27 @@ function AddStaffModal({ onClose }: { onClose: () => void }) {
           <button onClick={onClose}
             className="flex-1 h-12 rounded-xl font-semibold text-sm border transition-all hover:bg-gray-50"
             style={{ borderColor: '#E2E8F0', color: '#64748B' }}>
-            Cancel
+            {t('cancel')}
           </button>
           <button onClick={onClose}
             className="flex-1 h-12 rounded-xl font-semibold text-sm text-white transition-all hover:scale-[1.02]"
             style={{ background: '#27AE60', boxShadow: '0 4px 12px rgba(39,174,96,0.3)' }}>
-            Send Invite
+            {t('sendInvite')}
           </button>
         </div>
       </div>
     </div>
   )
+}
+
+function StaffField({ label, icon, type = 'text', placeholder, focused, setFocused }: {
+  label: string; icon: React.ReactNode; type?: string; placeholder: string; focused: string | null; setFocused: (value: string | null) => void
+}) {
+  return <div>
+    <label className="block text-xs font-semibold mb-1.5" style={{ color: '#1A3A6B' }}>{label}</label>
+    <div className="relative">
+      <div className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: focused === label ? '#2B7AEC' : '#64748B' }}>{icon}</div>
+      <input type={type} placeholder={placeholder} onFocus={() => setFocused(label)} onBlur={() => setFocused(null)} className="w-full h-11 pl-9 pr-3 rounded-xl text-sm outline-none transition-all" style={{ border: `2px solid ${focused === label ? '#2B7AEC' : '#E2E8F0'}`, boxShadow: focused === label ? '0 0 0 3px rgba(43,122,236,0.1)' : 'none', color: '#1A3A6B' }} />
+    </div>
+  </div>
 }

@@ -2,49 +2,72 @@
 
 import { useState } from 'react'
 import { SectionHeader } from './Categories'
+import { useTranslations } from "next-intl";
 
-const venues = [
+type Venue = {
+  id: number,
+  imageUrl: string;
+  name: string;
+  location: string;
+  rating: number;
+  reviews: number;
+  price: string;
+  gradient: string;
+  tag: string;
+  tagColor?: string;
+};
+
+export default function Listings() {
+  const t = useTranslations("Listings");
+  const venues: Venue[] = [
   {
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/00/Toshkent_shahrida_joylashgan_Bunyodkor_stadionining_maketi.jpg', name: 'Milliy Stadium',
-    location: 'Tashkent, Yunusabad',
+    id: 1,
+    name: t("venues.stadium.name"),
+    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/0/00/Toshkent_shahrida_joylashgan_Bunyodkor_stadionining_maketi.jpg', 
+    location: t("venues.stadium.location"),
     rating: 4.9, reviews: 214,
     price: '800,000 UZS',
     gradient: 'linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%)',
-    tag: 'Stadium', tagColor: '#2B7AEC',
+    tag: t("venues.stadium.tag"),
   },
   {
-    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJDHIM-d9foVv7OHhaoi7krBia8FMy00n8mnqjIH8VWUJ0lAw3jVpUF5w&s=10', name: 'Sakura Garden',
-    location: 'Tashkent, Chilanzar',
+    id: 2,
+    name: t("venues.garden.name"),
+    imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJDHIM-d9foVv7OHhaoi7krBia8FMy00n8mnqjIH8VWUJ0lAw3jVpUF5w&s=10', 
+    location: t("venues.garden.location"),
     rating: 4.8, reviews: 187,
     price: '350,000 UZS',
     gradient: 'linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%)',
-    tag: 'Restaurant', tagColor: '#D97706',
+    tag: t("venues.garden.tag"),
   },
   {
-    imageUrl: 'https://javohirmedical.com/wp-content/uploads/2024/12/IMG_0008-1.png', name: 'SmilePro Dental',
-    location: 'Tashkent, Mirzo Ulugbek',
+    id: 3,
+    name: t("venues.dentistry.name"),
+    imageUrl: 'https://javohirmedical.com/wp-content/uploads/2024/12/IMG_0008-1.png', 
+    location: t("venues.dentistry.location"),
     rating: 4.7, reviews: 132,
     price: '150,000 UZS',
     gradient: 'linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%)',
-    tag: 'Dentistry', tagColor: '#27AE60',
+    tag: t("venues.dentistry.tag"),
   },
   {
-    imageUrl: 'https://yt3.googleusercontent.com/ytc/AIdro_k_thmXIf4aE_RBjuBLkJgsd0bGfZEV7JRNGPwX_e1i2A=s900-c-k-c0x00ffffff-no-rj', name: 'Theatre avenue',
-    location: 'Tashkent, Mirabad',
+    id: 4,
+    name: t("venues.events.name"),
+    imageUrl: 'https://yt3.googleusercontent.com/ytc/AIdro_k_thmXIf4aE_RBjuBLkJgsd0bGfZEV7JRNGPwX_e1i2A=s900-c-k-c0x00ffffff-no-rj', 
+    location: t("venues.events.location"),
     rating: 4.9, reviews: 98,
     price: '250,000 UZS',
     gradient: 'linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 100%)',
-    tag: 'Events', tagColor: '#7C3AED',
+    tag: t("venues.events.tag"),
   },
 ]
-
-export default function Listings() {
   return (
     <section data-aos="fade-up" className="px-4 pt-6 mb-[32px] md:px-8 md:pt-8">
-      <SectionHeader data-aos="fade-up" data-aos-delay="100" title="Popular listings" />
+      <SectionHeader data-aos="fade-up" data-aos-delay="100" title={t("title")} />
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-7">
-        {venues.map((v, index)=>  <div
-      key={v.name}
+        {venues.map((v, index)=>  
+        <div
+      key={v.id}
       data-aos="fade-up"
       data-aos-delay={index * 150 + 200}
     >
@@ -64,11 +87,11 @@ function Stars({ rating }: { rating: number }) {
   )
 }
 
-function VenueCard({ imageUrl, name, location, rating, reviews, price, gradient, tag, tagColor }: typeof venues[0]) {
+function VenueCard({ imageUrl, name, location, rating, reviews, price, gradient, tag, tagColor }: Venue) {
   const [hov, setHov] = useState(false)
   const [btnHov, setBtnHov] = useState(false)
   const [fav, setFav] = useState(false)
-
+  const t = useTranslations("Listings")
   return (
     <div
       onMouseEnter={() => setHov(true)}
@@ -149,7 +172,7 @@ function VenueCard({ imageUrl, name, location, rating, reviews, price, gradient,
             transition: 'all 0.25s',
           }}
         >
-          Book Now
+          {t("bookNow")}
         </button>
       </div>
     </div>

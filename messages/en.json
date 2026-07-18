@@ -1,0 +1,248 @@
+{
+  "Metadata": {"title": "Abron | Universal booking", "description": "Book services across Uzbekistan in one place."},
+  "Navigation": {"brand": "Universal Booking", "statusButton": "Status", "stadiums": "Stadiums", "restaurants": "Restaurants", "dentistry": "Dentistry", "gym": "Gyms", "beauty": "Beauty", "login": "Sign in", "register": "Sign Up", "profile": "Profile", "dashboard": "Dashboard"},
+  "LocaleSwitcher": {"label": "Choose language", "uz": "🇺🇿 O‘zbek", "en": "🇬🇧 English", "ru": "🇷🇺 Русский"},
+  "Hero": {"badge": "100+ services available across Uzbekistan", "titleStart": "Book any time,", "titleHighlight": "any place", "titleEnd": "", "description": "Stadiums, restaurants, dentistry, gyms, and 100+ services in one place.", "location": "Location", "locationPlaceholder": "Where to?", "category": "Category", "categoryPlaceholder": "Any service", "dateTime": "Date & time", "dateTimePlaceholder": "Today, 7:00 PM", "search": "Search", "football": "Football", "sushi": "Sushi", "checkup": "Checkup", "haircut": "Haircut"},
+  "Auth": {"chooseRole": "How are you signing in?", "chooseRoleDescription": "Choose your role to continue.", "user": "User", "staff": "Staff", "partner": "Partner", "userDescription": "Find and manage your bookings", "staffDescription": "Your workplace dashboard", "partnerDescription": "Manage your business", "welcome": "Welcome back", "signInAs": "Sign in as {role}", "changeRole": "Change role", "phone": "Phone number", "login": "Login", "password": "Password", "signIn": "Sign in", "registerPrompt": "Don’t have an account?", "register": "Create account", "phoneRequired": "Enter a 9-digit phone number.", "credentialsRequired": "Enter your login and password.", "loginFailed": "Sign-in failed. Check your details and try again.", "roleStep": "Role", "typeStep": "Type", "detailsStep": "Details", "phoneStep": "Phone", "verifyStep": "Verify", "createYourAccount": "Create your account", "registerRoleDescription": "Choose how you want to use Book.io.", "registerUserDescription": "Book services and manage your reservations", "organization": "Organization", "organizationDescription": "List and manage your business", "enterPhone": "Enter your phone number", "phoneDescription": "We will use it to verify your account.", "verifyPhone": "Verify your number", "verificationDescription": "Enter the code sent to {phone}. Use 123456 for now.", "verificationCode": "Verification code", "verificationFailed": "Verification failed. Use code 123456 for now.", "completeProfile": "Complete your profile", "profileDescription": "Add a few details to finish creating your account.", "fullName": "Full name", "firstName": "First name", "lastName": "Last name", "profileImage": "Profile image", "organizationType": "What type of organization?", "organizationTypeDescription": "Select every category that applies.", "orgTypes": {"stadium": "Stadium", "restaurant": "Restaurant", "hotel": "Hotel", "dental": "Dental", "beauty": "Beauty", "entertainment": "Entertainment"}, "businessDetails": "Business details", "businessDetailsDescription": "Tell customers about your organization.", "organizationName": "Organization name", "managerName": "Manager full name", "ceoCode": "CEO code", "descriptionUz": "Description (UZ)", "descriptionRu": "Description (RU)", "organizationReview": "Review and create", "organizationReviewDescription": "Your organization is ready to be submitted.", "readyToRegister": "Everything looks good", "organizationReviewNote": "We will review your organization details after registration.", "back": "Back", "continue": "Continue", "verify": "Verify", "createAccount": "Create account", "loginPrompt": "Already have an account?", "registrationFailed": "Registration failed. Please try again."},
+  "Dashboard": {"sidebar": {"dashboard": "Dashboard", "myBookings": "My Bookings", "favorites": "Favorites", "profileSettings": "Profile Settings", "notifications": "Notifications", "organizations": "Organizations", "bookings": "Bookings", "staffManagement": "Staff Management", "revenueAnalytics": "Revenue & Analytics", "settings": "Settings", "businessOwner": "Business Owner", "business": "Business", "active": "Active", "logout": "Logout"}, "topbar": {"search": "Search anything...", "notifications": "Notifications", "viewAllNotifications": "View all notifications", "newBooking": "New booking for Sushi House", "paymentReceived": "Payment received from Alex K.", "staffInviteAccepted": "Staff invitation accepted", "bookingCancelled": "Booking cancelled by customer", "twoMinutesAgo": "2 min ago", "fifteenMinutesAgo": "15 min ago", "oneHourAgo": "1 hour ago", "threeHoursAgo": "3 hours ago", "profile": "Profile", "settings": "Settings", "logout": "Logout"}, "user": {"title": "Dashboard", "home": "Home", "welcome": "Welcome back, Alex!", "totalBookings": "Total Bookings", "activeBookings": "Active Bookings", "upcoming": "Upcoming", "completed": "Completed", "cancelled": "Cancelled", "totalSpent": "Total Spent", "bookNow": "Book Now", "viewAllBookings": "View All Bookings", "viewAll": "View All", "recentBookings": "Recent Bookings", "recentBookingsDescription": "Your latest service bookings", "service": "Service", "date": "Date", "time": "Time", "status": "Status", "price": "Price", "action": "Action", "nextBooking": "Next Booking", "viewDetails": "View Details", "recommendedServices": "Recommended Services", "hot": "Hot", "new": "New", "recommendations": {"yoga": "Yoga Class", "hair": "Hair Styling", "pool": "Pool Access", "dental": "Dental Clean"}}, "business": {"title": "Business Dashboard", "home": "Home", "business": "Business", "dashboard": "Dashboard", "today": "Today", "thisWeek": "This Week", "thisMonth": "This Month", "thisYear": "This Year", "daily": "Daily", "weekly": "Weekly", "monthly": "Monthly", "yearly": "Yearly", "exportReport": "Export Report", "totalOrganizations": "Total Organizations", "totalRevenue": "Total Revenue", "totalBookings": "Total Bookings", "activeListings": "Active Listings", "revenueTrend": "Revenue Trend", "dailyRevenue": "Daily revenue in UZS", "revenue": "Revenue", "bookingsByTime": "Bookings by Time", "peakHours": "Peak hours today", "versusYesterday": "+8% vs yesterday", "bookings": "Bookings", "recentBookings": "Recent Bookings", "allOrganizationsDescription": "Across all organizations", "allOrganizations": "All Organizations", "allStatuses": "All Status", "upcoming": "Upcoming", "completed": "Completed", "cancelled": "Cancelled", "organization": "Organization", "service": "Service", "customer": "Customer", "date": "Date", "time": "Time", "status": "Status", "action": "Action", "manage": "Manage", "topOrganization": "Top Organization", "mostBooked": "Most Booked", "busiestTime": "Busiest Time", "averageRating": "Avg. Rating", "revenueShare": "52% of revenue", "bookingsThisWeek": "24 bookings this week", "averageBookings": "Average 42 bookings", "reviews": "127 reviews"}, "staff": {"title": "Staff Management", "home": "Home", "business": "Business", "totalStaff": "Total Staff", "active": "Active", "inactive": "Inactive", "pending": "Pending", "pendingInvites": "Pending Invites", "searchStaff": "Search staff...", "allRoles": "All Roles", "allOrganizations": "All Organizations", "admin": "Admin", "manager": "Manager", "staff": "Staff", "addStaff": "Add Staff", "name": "Name", "fullName": "Full Name", "email": "Email", "role": "Role", "organization": "Organization", "status": "Status", "joined": "Joined", "actions": "Actions", "edit": "Edit", "resend": "Resend", "addTeamMember": "Add Team Member", "inviteDescription": "Invite a new staff member to your organization", "nameExample": "e.g. Amir Karimov", "emailExample": "e.g. amir@company.com", "assignedOrganization": "Assigned Organization", "password": "Password", "passwordHint": "Auto-generated or set manually", "generate": "Generate", "cancel": "Cancel", "sendInvite": "Send Invite"}},
+  "Footer": {
+    "description": "The all-in-one booking platform for stadiums, restaurants, clinics, gyms, salons, and 100+ services across Central Asia.",
+    "company": "Company",
+    "services": "Services",
+    "support": "Support",
+    "copyright": "© 2026 Omnibook. All rights reserved.",
+    "links": {
+      "about": "About Us",
+      "careers": "Careers",
+      "blog": "Blog",
+      "press": "Press",
+      "stadiums": "Stadiums",
+      "restaurants": "Restaurants",
+      "dentistry": "Dentistry",
+      "gym": "Gym",
+      "beauty": "Beauty",
+      "spa": "Spa",
+      "helpCenter": "Help Center",
+      "contact": "Contact Us",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service"
+    }
+  },
+  "Common": {"viewAll": "View all"},
+  "Marketing": {"categories": {"title": "Categories", "items": [{"title":"Stadiums","count":"12 places"},{"title":"Restaurants","count":"48 places"},{"title":"Dentistry","count":"19 places"},{"title":"Gym","count":"23 places"},{"title":"Beauty","count":"35 places"},{"title":"Events","count":"8 places"},{"title":"Hotels","count":"31 places"}]}},
+
+  "HowItWorks": {
+    "badge": "Simple process",
+    "title": "How it works",
+    "description": "Book your spot in just 3 easy steps",
+    "steps": {
+      "search": {
+        "number": "01",
+        "title": "Search",
+        "subtitle": "Find your perfect venue",
+        "description": "Browse 1,200+ venues across stadiums, restaurants, salons, gyms and more. Filter by location, date, or service type."
+      },
+      "time": {
+        "number": "02",
+        "title": "Choose Time",
+        "subtitle": "Pick your date and hour",
+        "description": "See real-time availability, choose a time slot that works for you, and review all pricing details before you commit."
+      },
+      "confirm": {
+        "number": "03",
+        "title": "Confirm",
+        "subtitle": "Instant booking confirmation",
+        "description": "Complete your booking in seconds. Receive an instant confirmation via SMS and email with all your booking details."
+      }
+    }
+  },
+  "Listings": {
+    "title": "Popular listings",
+    "bookNow": "Book Now",
+    "perHour": "/ hour",
+    "reviews": "reviews",
+    "venues": {
+      "stadium": {
+        "name": "Milliy Stadium",
+        "location": "Tashkent, Yunusabad",
+        "tag": "Stadium"
+      },
+      "garden": {
+        "name": "Sakura Garden",
+        "location": "Tashkent, Chilanzar",
+        "tag": "Garden"
+      },
+      "dentistry": {
+        "name": "SmilePro Dental",
+        "location": "Tashkent, Mirzo Ulugbek",
+        "tag": "Dentistry"
+      },
+      "events": {
+        "name": "Theatre Avenue",
+        "location": "Tashkent, Mirabad",
+        "tag": "Events"
+      }
+    }
+  },
+  "Pricing": {
+    "title": "Choose your plan",
+    "description": "For venue owners and businesses. No hidden fees, cancel anytime.",
+
+    "popular": "⭐ Most Popular",
+
+    "comingSoon": {
+      "badge": "Upcoming Feature",
+      "title": "COMING SOON",
+      "description": "Our pricing plans are currently under development. We're building flexible plans with powerful features for businesses of every size."
+    },
+
+    "plans": {
+      "basic": {
+        "name": "Basic",
+        "price": "Free",
+        "subtitle": "Perfect for getting started",
+        "cta": "Get Started",
+        "features": [
+          "Up to 3 venue listings",
+          "Basic booking management",
+          "Email notifications",
+          "Customer reviews",
+          "Standard support"
+        ]
+      },
+
+      "pro": {
+        "name": "Pro",
+        "price": "$29",
+        "priceSub": "/month",
+        "subtitle": "For growing businesses",
+        "cta": "Start Free Trial",
+        "features": [
+          "Unlimited listings",
+          "Advanced analytics dashboard",
+          "SMS & email notifications",
+          "Priority search placement",
+          "Custom booking page",
+          "Priority 24/7 support"
+        ]
+      },
+
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Custom",
+        "subtitle": "For large organizations",
+        "cta": "Contact Us",
+        "features": [
+          "Everything in Pro",
+          "Dedicated account manager",
+          "API access & integrations",
+          "White-label solution",
+          "SLA guarantee",
+          "Custom contracts"
+        ]
+      }
+    }
+  },
+  "Testimonials": {
+    "badge": "⭐ Loved by thousands",
+    "title": "What our users say",
+    "description": "Real reviews from venue owners and customers across Central Asia.",
+
+    "items": {
+      "aziza": {
+        "name": "Aziza Karimova",
+        "role": "Fitness Coach, Tashkent",
+        "quote": "Universal Booking transformed how I schedule client sessions. I went from spending 2 hours on calls daily to just 10 minutes managing everything online. Absolutely indispensable."
+      },
+      "jasur": {
+        "name": "Jasur Toshmatov",
+        "role": "Restaurant Owner, Samarkand",
+        "quote": "Our reservation volume doubled within the first month. The platform is clean, fast, and our customers love being able to book a table at midnight without calling us."
+      },
+      "malika": {
+        "name": "Malika Yusupova",
+        "role": "Beauty Salon Manager, Bukhara",
+        "quote": "The instant confirmation feature is a game-changer. No more double bookings, no more missed appointments. Our salon runs like clockwork now."
+      }
+    }
+  },
+  "WhyChooseUs": {
+    "title": "Why choose Book.io?",
+    "description": "We built the platform venue owners and customers actually love to use.",
+
+    "features": {
+      "securePayments": {
+        "title": "Secure Payments",
+        "description": "All transactions are encrypted with bank-grade SSL security. Pay with confidence using cards, wallets, or cash on arrival."
+      },
+      "instantConfirmation": {
+        "title": "Instant Confirmation",
+        "description": "No waiting around. Get an instant booking confirmation via SMS and email the moment your reservation is complete."
+      },
+      "support": {
+        "title": "24/7 Support",
+        "description": "Our dedicated support team is available around the clock to help with any questions, changes, or cancellations."
+      },
+      "bestPrice": {
+        "title": "Best Price Guarantee",
+        "description": "Find a lower price elsewhere? We'll match it. Our platform ensures you always get the fairest deal available."
+      }
+    }
+  },
+  "AppCTA": {
+    "badge": "Mobile app available",
+    "title": "Ready to book?",
+    "title2": "Download our mobile app",
+    "description": "Book any service, any time — directly from your phone. Available on iOS and Android with offline support.",
+
+    "appStore": {
+      "line1": "Download on the",
+      "line2": "App Store"
+    },
+
+    "googlePlay": {
+      "line1": "Get it on",
+      "line2": "Google Play"
+    },
+
+    "phone": {
+      "search": "Search venues...",
+      "bookNow": "Book Now",
+
+      "stadium": {
+        "name": "Milliy Stadium",
+        "location": "⭐ 4.8 · Tashkent"
+      },
+
+      "dentistry": {
+        "name": "SmilePro Dental",
+        "location": "⭐ 4.8 · Tashkent"
+      },
+
+      "restaurant": {
+        "name": "Sakura Garden",
+        "location": "⭐ 4.8 · Tashkent"
+      }
+    }
+  },
+  "BookingsPage": {"title": "Bookings", "home": "Home", "business": "Business", "dashboard": "Dashboard", "bookings": "Bookings", "recentBookings": "Recent Bookings", "allBookings": "All Bookings", "allStatuses": "All Status", "upcoming": "Upcoming", "completed": "Completed", "cancelled": "Cancelled", "organization": "Organization", "service": "Service", "customer": "Customer", "date": "Date", "time": "Time", "status": "Status", "action": "Action", "manage": "Manage", "topBooking": "Top Booking", "mostBooked": "Most Booked", "busiestTime": "Busiest Time", "averageRating": "Avg. Rating", "revenueShare": "52% of revenue", "bookingsThisWeek": "24 bookings this week", "averageBookings": "Average 42 bookings", "reviews": "127 reviews"},
+  "BussinessProcess": {
+    "partnerRequestTitle": "Partnership Request",
+    "partnerRequestDesc": "Your request is being reviewed, please wait.",
+    "so‘rovYuborildi": "Request Sent",
+    "adminTekshiryapti": "Admin Checking",
+    "qabulQilindi": "Approved",
+    "inProgress": "in progress",
+    "step1Desc": "Your request has been sent successfully",
+    "step2Desc": "Being reviewed by the admin",
+    "step3Desc": "You have been granted access!",
+    "stepPending": "Pending...",
+    "credentialsTitle": "Your Credentials",
+    "saveCredentials": "Please save these credentials!",
+    "rejectedTitle": "Request Rejected",
+    "rejectedDesc": "Unfortunately, your partnership request was not accepted. Please try again.",
+    "tryAgain": "Register Again",
+    "goToDashboard": "Go to Dashboard",
+    "btnText": "Back to Main"
+  }
+}

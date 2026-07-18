@@ -1,38 +1,49 @@
 'use client'
+import { useTranslations } from 'next-intl';
 import { useState } from 'react'
+type Testimonials ={
 
-// Testimonials section
-const testimonials = [
-  {
-    name: 'Aziza Karimova',
-    role: 'Fitness Coach, Tashkent',
-    avatar: 'AK',
-    avatarBg: '#DBEAFE',
-    avatarColor: '#2B7AEC',
-    rating: 5,
-    quote: "Universal Booking transformed how I schedule client sessions. I went from spending 2 hours on calls daily to just 10 minutes managing everything online. Absolutely indispensable.",
-  },
-  {
-    name: 'Jasur Toshmatov',
-    role: 'Restaurant Owner, Samarkand',
-    avatar: 'JT',
-    avatarBg: '#D1FAE5',
-    avatarColor: '#27AE60',
-    rating: 5,
-    quote: "Our reservation volume doubled within the first month. The platform is clean, fast, and our customers love being able to book a table at midnight without calling us.",
-  },
-  {
-    name: 'Malika Yusupova',
-    role: 'Beauty Salon Manager, Bukhara',
-    avatar: 'MY',
-    avatarBg: '#FCE7F3',
-    avatarColor: '#DB2777',
-    rating: 5,
-    quote: "The instant confirmation feature is a game-changer. No more double bookings, no more missed appointments. Our salon runs like clockwork now.",
-  },
-]
+    name: string
+    role: string
+    quote: string
+    avatar:string
+    avatarBg: string
+    avatarColor: string
+    rating: number
+}
 
 export default function Testimonials() {
+  const t = useTranslations("Testimonials");
+
+const testimonials: Testimonials[] = [
+  {
+    name: t("items.aziza.name"),
+    role: t("items.aziza.role"),
+    quote: t("items.aziza.quote"),
+    avatar: "AK",
+    avatarBg: "#DBEAFE",
+    avatarColor: "#2B7AEC",
+    rating: 5,
+  },
+  {
+    name: t("items.jasur.name"),
+    role: t("items.jasur.role"),
+    quote: t("items.jasur.quote"),
+    avatar: "JT",
+    avatarBg: "#D1FAE5",
+    avatarColor: "#27AE60",
+    rating: 5,
+  },
+  {
+    name: t("items.malika.name"),
+    role: t("items.malika.role"),
+    quote: t("items.malika.quote"),
+    avatar: "MY",
+    avatarBg: "#FCE7F3",
+    avatarColor: "#DB2777",
+    rating: 5,
+  }
+];
   return (
     <section data-aos="fade-up" className='px-4 pt-6 mb-[32px] md:px-8 md:pt-8' style={{ backgroundColor: '#F8FAFC', padding: '80px 0' }}>
       <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '0 40px' }}>
@@ -42,13 +53,13 @@ export default function Testimonials() {
             display: 'inline-flex', alignItems: 'center', gap: '8px',
             backgroundColor: '#FEF3C7', borderRadius: '30px', padding: '6px 16px', marginBottom: '20px',
           }}>
-            <span style={{ fontSize: '13px', fontWeight: 600, color: '#D97706' }}>⭐ Loved by thousands</span>
+            <span style={{ fontSize: '13px', fontWeight: 600, color: '#D97706' }}>{t("badge")}</span>
           </div>
           <h2 data-aos="fade-up" data-aos-delay="200" className="text-[24px] md:text-[32px] font-semibold text-[#1A3A6B] m-0 tracking-[-0.8px]">
-            What our users say
+            {t("title")}
           </h2>
           <p data-aos="fade-up" data-aos-delay="300" className="md:text-[17px] text-[15px] text-[#64748B] m-0 mt-2">
-            Real reviews from venue owners and customers across Central Asia.
+            {t("description")}
           </p>
         </div>
 
@@ -61,7 +72,7 @@ export default function Testimonials() {
   )
 }
 
-function TestimonialCard({ name, role, avatar, avatarBg, avatarColor, rating, quote }: typeof testimonials[0]) {
+function TestimonialCard({ name, role, avatar, avatarBg, avatarColor, rating, quote }: Testimonials) {
   const [hov, setHov] = useState(false)
 
   return (

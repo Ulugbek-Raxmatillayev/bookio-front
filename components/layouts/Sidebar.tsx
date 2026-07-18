@@ -1,7 +1,8 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import {
   BookOpen,
   LayoutDashboard,
@@ -19,19 +20,21 @@ import {
   Menu,
   type LucideIcon,
 } from 'lucide-react'
+import { useCurrentUser } from '@/components/providers/CurrentUserProvider'
+import { CurrentUser, getCurrentUser } from '@/services/user.service'
 
-type Page = 'user-dashboard' | 'business-dashboard' | 'staffmanagement' | 'login'
+// type Page = 'user-dashboard' | 'business-dashboard' | 'staffmanagement' | 'login'
 
-type NavItem = {
-  id: string
-  icon: LucideIcon
-  label: string
-  page: Page
-  accordion?: boolean
-}
+// type NavItem = {
+//   id: string
+//   icon: LucideIcon
+//   labelKey: string
+//   page: Page
+//   accordion?: boolean
+// }
 
 interface Props {
-  navigate?: (p: Page) => void
+  navigate?: (p: any) => void
   activePage: string
   type: 'user' | 'business'
   businessName?: string
@@ -39,21 +42,21 @@ interface Props {
   onExpandChange?: (v: boolean) => void
 }
 
-const USER_NAV: NavItem[] = [
-  { id: 'dashboard', icon: LayoutDashboard, label: 'Dashboard', page: 'user-dashboard' },
-  { id: 'bookings', icon: CalendarCheck, label: 'My Bookings', page: 'user-dashboard' },
-  { id: 'favorites', icon: Heart, label: 'Favorites', page: 'user-dashboard' },
-  { id: 'profile', icon: Settings, label: 'Profile Settings', page: 'user-dashboard' },
-  { id: 'notifications', icon: Bell, label: 'Notifications', page: 'user-dashboard' },
+const USER_NAV: any[] = [
+  { id: 'dashboard', icon: LayoutDashboard, labelKey: 'dashboard', page: 'user-dashboard' },
+  { id: 'bookings', icon: CalendarCheck, labelKey: 'myBookings', page: 'user-dashboard' },
+  { id: 'favorites', icon: Heart, labelKey: 'favorites', page: 'user-dashboard' },
+  { id: 'profile', icon: Settings, labelKey: 'profileSettings', page: 'user-dashboard' },
+  { id: 'notifications', icon: Bell, labelKey: 'notifications', page: 'user-dashboard' },
 ]
 
-const BUSINESS_NAV: NavItem[] = [
-  { id: 'dashboard', icon: LayoutDashboard, label: 'Dashboard', page: 'business-dashboard' },
-  { id: 'organizations', icon: Building2, label: 'Organizations', page: 'business-dashboard', accordion: true },
-  { id: 'bookings', icon: CalendarCheck, label: 'Bookings', page: 'business-dashboard' },
-  { id: 'staff', icon: Users, label: 'Staff Management', page: 'staffmanagement' },
-  { id: 'analytics', icon: BarChart2, label: 'Revenue & Analytics', page: 'business-dashboard' },
-  { id: 'settings', icon: Settings, label: 'Settings', page: 'business-dashboard' },
+const BUSINESS_NAV: any = [
+  { id: 'dashboard', icon: LayoutDashboard, labelKey: 'dashboard', page: 'business-dashboard' },
+  { id: 'organizations', icon: Building2, labelKey: 'organizations', page: 'business-organizations', accordion: true },
+  { id: 'bookings', icon: CalendarCheck, labelKey: 'bookings', page: 'business-bookings' },
+  { id: 'staff', icon: Users, labelKey: 'staffManagement', page: 'staffmanagement' },
+  { id: 'analytics', icon: BarChart2, labelKey: 'revenueAnalytics', page: 'business-analytics' },
+  { id: 'settings', icon: Settings, labelKey: 'settings', page: 'business-settings' },
 ]
 
 const ORGS = ['Bunyodkor Stadium', 'Sushi House', 'Dental Pro']
@@ -62,14 +65,57 @@ type SidebarContentProps = {
   activePage: string
   type: 'user' | 'business'
   businessName?: string
-  navItems: NavItem[]
-  goTo: (page: Page) => void
+  navItems: any
+  goTo: (page: any) => void
   orgOpen: boolean
   setOrgOpen: React.Dispatch<React.SetStateAction<boolean>>
   setMobileOpen: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 function SidebarContent({ activePage, type, businessName, navItems, goTo, orgOpen, setOrgOpen, setMobileOpen }: SidebarContentProps) {
+  const t = useTranslations('Dashboard.sidebar')
+  const [currentUser, setCurrentUser] = useState<CurrentUser | null>(null);
+ 
+   useEffect(() => {
+     const token = localStorage.getItem("token");
+ 
+     if (!token) return;
+ 
+     getCurrentUser()
+       .then(({ data }) => {
+         setCurrentUser(data);
+       })
+       .catch(console.error);
+   }, []);
+   const account = currentUser?.account;
+   let displayName: string | null = "";
+   let profileImage: string | null = null;
+   let phoneNumber: string | null = "";
+ 
+   if (currentUser) {
+     phoneNumber = currentUser.account.phone_number!;
+ 
+     switch (currentUser.role) {
+       case "user":
+         displayName = currentUser.account.name!;
+         profileImage = currentUser.account.profile_image!;
+         break;
+ 
+       case "partner":
+       case "staff":
+         displayName = `${currentUser.account.first_name} ${currentUser.account.last_name}`.trim();
+         break;
+     }
+   }
+ 
+   const initials = displayName
+     .split(" ")
+     .filter(Boolean)
+     .map((name: string) => name.charAt(0))
+     .slice(0, 2)
+     .join("")
+     .toUpperCase();
+ 
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between border-b px-5 pb-5 pt-6" style={{ borderColor: '#E2E8F0' }}>
@@ -87,18 +133,18 @@ function SidebarContent({ activePage, type, businessName, navItems, goTo, orgOpe
       <div className="border-b px-5 py-4" style={{ borderColor: '#E2E8F0' }}>
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white" style={{ background: type === 'business' ? '#1A3A6B' : '#2B7AEC' }}>
-            {type === 'business' ? 'BZ' : 'AU'}
+            {profileImage ? <img src={profileImage} alt="" className="h-full w-full rounded-full object-cover" /> : initials || (type === 'business' ? 'BZ' : 'AU')}
           </div>
           <div className="min-w-0">
             <div className="truncate text-sm font-semibold" style={{ color: '#1A3A6B' }}>
-              {type === 'business' ? (businessName || 'Business Owner') : 'Alex User'}
+              {displayName || (type === 'business' ? (businessName || t('businessOwner')) : '—')}
             </div>
             <div className="truncate text-xs" style={{ color: '#64748B' }}>
-              {type === 'business' ? 'alex@business.com' : 'alex@user.com'}
+              {account?.phone_number || '—'}
             </div>
             {type === 'business' && (
               <span className="mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-medium text-white" style={{ background: '#2B7AEC' }}>
-                Business
+                {t('business')}
               </span>
             )}
           </div>
@@ -106,7 +152,7 @@ function SidebarContent({ activePage, type, businessName, navItems, goTo, orgOpe
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-        {navItems.map((item) => {
+        {navItems.map((item: any) => {
           const Icon = item.icon
           const isActive = activePage === item.id
           const hasAccordion = Boolean(item.accordion)
@@ -129,7 +175,7 @@ function SidebarContent({ activePage, type, businessName, navItems, goTo, orgOpe
                 }}
               >
                 <Icon size={18} />
-                <span className="flex-1 text-left">{item.label}</span>
+                <span className="flex-1 text-left">{t(item.labelKey)}</span>
                 {hasAccordion ? (orgOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />) : null}
               </button>
 
@@ -139,7 +185,7 @@ function SidebarContent({ activePage, type, businessName, navItems, goTo, orgOpe
                     <button key={org} className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-gray-50" style={{ color: '#64748B' }}>
                       <span className="truncate">{org}</span>
                       <span className="ml-2 rounded-full px-1.5 py-0.5 text-xs font-medium" style={{ background: '#F0FDF4', color: '#27AE60' }}>
-                        Active
+                        {t('active')}
                       </span>
                     </button>
                   ))}
@@ -153,7 +199,7 @@ function SidebarContent({ activePage, type, businessName, navItems, goTo, orgOpe
       <div className="px-3 pb-6">
         <button onClick={() => goTo('login')} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all hover:bg-red-50" style={{ color: '#EF4444' }}>
           <LogOut size={18} />
-          Logout
+          {t('logout')}
         </button>
       </div>
     </div>
@@ -166,7 +212,7 @@ export default function Sidebar({ navigate, activePage, type, businessName }: Pr
   const navItems = type === 'user' ? USER_NAV : BUSINESS_NAV
   const router = useRouter()
 
-  const goTo = (page: Page) => {
+  const goTo = (page: any) => {
     if (navigate) {
       navigate(page)
       return
@@ -180,7 +226,16 @@ export default function Sidebar({ navigate, activePage, type, businessName }: Pr
       router.push('/dashboard')
     } else if (page === 'staffmanagement') {
       router.push('/bussiness/staffmanagement')
-    } else {
+    } else if (page === 'bussiness-bookings') {
+      router.push('/bussiness/bookings')
+    } else if (page === 'bussiness-organizations') {
+      const id = page.split('/')[2]
+      router.push(`/bussiness/organizations/${id}`)
+    } else if (page === 'bussiness-analytics') {
+      router.push('/bussiness/analytics')
+    } else if (page === 'bussiness-settings') {
+      router.push('/bussiness/settings')
+    }  else {
       router.push('/')
     }
   }

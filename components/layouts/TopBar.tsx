@@ -1,9 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { Search, Bell, ChevronDown, Settings, LogOut, User, X } from 'lucide-react'
-
+import LanguageSwitcher from '@/components/layouts/LanguageSwitcher'
+import { useCurrentUser } from '@/components/providers/CurrentUserProvider'
+import { CurrentUser, getCurrentUser } from '@/services/user.service'
 interface Props {
   title: string
   subtitle?: string
@@ -11,19 +14,60 @@ interface Props {
   breadcrumbs?: string[]
 }
 
-const NOTIFICATIONS = [
-  { id: 1, text: 'New booking for Sushi House', time: '2 min ago', unread: true },
-  { id: 2, text: 'Payment received from Alex K.', time: '15 min ago', unread: true },
-  { id: 3, text: 'Staff invitation accepted', time: '1 hour ago', unread: false },
-  { id: 4, text: 'Booking cancelled by customer', time: '3 hours ago', unread: false },
-]
-
 export default function TopBar({ title, subtitle, navigate, breadcrumbs }: Props) {
+  const t = useTranslations('Dashboard.topbar')
   const [showNotifs, setShowNotifs] = useState(false)
   const [showUser, setShowUser] = useState(false)
   const router = useRouter()
+  const [currentUser, setCurrentUser] = useState<CurrentUser | null>(null);
 
-  const unreadCount = NOTIFICATIONS.filter(n => n.unread).length
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+
+    if (!token) return;
+
+    getCurrentUser()
+      .then(({ data }) => {
+        setCurrentUser(data);
+      })
+      .catch(console.error);
+  }, []);
+  const account = currentUser?.account;
+  let displayName: string | null = "";
+  let profileImage: string | null = null;
+  let phoneNumber: string | null = "";
+
+  if (currentUser) {
+    phoneNumber = currentUser.account.phone_number!;
+
+    switch (currentUser.role) {
+      case "user":
+        displayName = currentUser.account.name!;
+        profileImage = currentUser.account.profile_image!;
+        break;
+
+      case "partner":
+      case "staff":
+        displayName = `${currentUser.account.first_name} ${currentUser.account.last_name}`.trim();
+        break;
+    }
+  }
+
+  const initials = displayName
+    .split(" ")
+    .filter(Boolean)
+    .map((name: string) => name.charAt(0))
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+  const notifications = [
+    { id: 1, text: t('newBooking'), time: t('twoMinutesAgo'), unread: true },
+    { id: 2, text: t('paymentReceived'), time: t('fifteenMinutesAgo'), unread: true },
+    { id: 3, text: t('staffInviteAccepted'), time: t('oneHourAgo'), unread: false },
+    { id: 4, text: t('bookingCancelled'), time: t('threeHoursAgo'), unread: false },
+  ]
+  const unreadCount = notifications.filter(n => n.unread).length
 
   const goTo = (path: string) => {
     if (navigate) {
@@ -58,7 +102,7 @@ export default function TopBar({ title, subtitle, navigate, breadcrumbs }: Props
       <div className="hidden md:flex items-center gap-2 px-4 h-10 rounded-xl w-64"
         style={{ background: '#F8FAFC', border: '1.5px solid #E2E8F0' }}>
         <Search size={16} style={{ color: '#64748B' }} />
-        <input placeholder="Search anything..." className="flex-1 bg-transparent text-sm outline-none"
+        <input placeholder={t('search')} className="flex-1 bg-transparent text-sm outline-none"
           style={{ color: '#1A3A6B' }} />
       </div>
 
@@ -72,14 +116,16 @@ export default function TopBar({ title, subtitle, navigate, breadcrumbs }: Props
               style={{ background: '#EF4444' }}>{unreadCount}</span>
           )}
         </button>
+
+        {/* LanguageSwitcher */}
         {showNotifs && (
           <div className="absolute right-0 top-12 w-80 bg-white rounded-2xl shadow-2xl border overflow-hidden animate-slide-up z-50"
             style={{ borderColor: '#E2E8F0' }}>
             <div className="flex items-center justify-between px-4 py-3 border-b" style={{ borderColor: '#E2E8F0' }}>
-              <span className="font-semibold text-sm" style={{ color: '#1A3A6B' }}>Notifications</span>
+              <span className="font-semibold text-sm" style={{ color: '#1A3A6B' }}>{t('notifications')}</span>
               <button onClick={() => setShowNotifs(false)}><X size={16} style={{ color: '#64748B' }} /></button>
             </div>
-            {NOTIFICATIONS.map(n => (
+            {notifications.map(n => (
               <div key={n.id} className="px-4 py-3 border-b hover:bg-gray-50 transition-colors flex gap-3"
                 style={{ borderColor: '#E2E8F0', background: n.unread ? '#F0F7FF' : '#FFFFFF' }}>
                 <div className="w-2 h-2 rounded-full mt-1.5 flex-shrink-0"
@@ -91,29 +137,34 @@ export default function TopBar({ title, subtitle, navigate, breadcrumbs }: Props
               </div>
             ))}
             <button className="w-full py-3 text-sm font-medium text-center transition-colors hover:bg-gray-50"
-              style={{ color: '#2B7AEC' }}>View all notifications</button>
+              style={{ color: '#2B7AEC' }}>{t('viewAllNotifications')}</button>
           </div>
         )}
       </div>
+
+      <LanguageSwitcher />
+
 
       {/* User avatar */}
       <div className="relative">
         <button onClick={() => { setShowUser(v => !v); setShowNotifs(false) }}
           className="flex items-center gap-2 px-3 py-2 rounded-xl transition-all hover:bg-gray-50">
           <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-semibold flex-shrink-0"
-            style={{ background: '#2B7AEC' }}>AU</div>
+            style={{ background: '#2B7AEC' }}>
+            {profileImage ? <img src={profileImage} alt="" className="h-full w-full rounded-full object-cover" /> : initials || 'AU'}
+          </div>
           <ChevronDown size={14} style={{ color: '#64748B' }} />
         </button>
         {showUser && (
           <div className="absolute right-0 top-12 w-52 bg-white rounded-2xl shadow-2xl border overflow-hidden animate-slide-up z-50"
             style={{ borderColor: '#E2E8F0' }}>
             <div className="px-4 py-3 border-b" style={{ borderColor: '#E2E8F0' }}>
-              <p className="font-semibold text-sm" style={{ color: '#1A3A6B' }}>Alex User</p>
-              <p className="text-xs" style={{ color: '#64748B' }}>alex@user.com</p>
+              <p className="font-semibold text-sm" style={{ color: '#1A3A6B' }}>{displayName || '—'}</p>
+              <p className="text-xs" style={{ color: '#64748B' }}>{account?.phone_number || '—'}</p>
             </div>
             {[
-              { icon: User, label: 'Profile' },
-              { icon: Settings, label: 'Settings' },
+              { icon: User, label: t('profile') },
+              { icon: Settings, label: t('settings') },
             ].map(({ icon: Icon, label }) => (
               <button key={label} className="w-full flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-gray-50 transition-colors"
                 style={{ color: '#1A3A6B' }}>
@@ -124,7 +175,7 @@ export default function TopBar({ title, subtitle, navigate, breadcrumbs }: Props
               <button onClick={() => goTo('/login')}
                 className="w-full flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-red-50 transition-colors"
                 style={{ color: '#EF4444' }}>
-                <LogOut size={16} /> Logout
+                <LogOut size={16} /> {t('logout')}
               </button>
             </div>
           </div>

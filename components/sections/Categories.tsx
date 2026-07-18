@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import {useTranslations} from 'next-intl'
 import {
   Building2,
   UtensilsCrossed,
@@ -12,62 +13,50 @@ import { FaTooth } from "react-icons/fa";
 import { FaSpa } from "react-icons/fa";
 import { MdEventSeat } from "react-icons/md";
 import { TbMassage } from 'react-icons/tb';
-const categories = [
+const categoryStyles = [
   {
     icon: Building2,
-    title: "Stadiums",
-    count: "12 places",
     bg: "#DBEAFE",
     iconColor: "#2563EB",
   },
   {
     icon: UtensilsCrossed,
-    title: "Restaurants",
-    count: "48 places",
     bg: "#FEF3C7",
     iconColor: "#D97706",
   },
   {
     icon: FaTooth,
-    title: "Dentistry",
-    count: "19 places",
     bg: "#D1FAE5",
     iconColor: "#16A34A",
   },
   {
     icon: Dumbbell,
-    title: "Gym",
-    count: "23 places",
     bg: "#EDE9FE",
     iconColor: "#7C3AED",
   },
   {
     icon: Sparkles,
-    title: "Beauty",
-    count: "35 places",
     bg: "#FCE7F3",
     iconColor: "#DB2777",
   },
   {
     icon: MdEventSeat,
-    title: "Events",
-    count: "8 places",
     bg: "#FFF7ED",
     iconColor: "#EA580C",
   },
   {
     icon: Hotel,
-    title: "Hotels",
-    count: "31 places",
     bg: "#F0F9FF",
     iconColor: "#0284C7",
   },
 ];
 
 export default function Categories() {
+  const t = useTranslations('Marketing.categories')
+  const categories = categoryStyles.map((category, index) => ({...category, title: t(`items.${index}.title`), count: t(`items.${index}.count`)}))
   return (
     <section className="px-4 pt-6 mb-[32px] md:px-8 md:pt-8">
-      <div data-aos="fade-up" data-aos-delay="100"><SectionHeader title="Categories" /></div>
+      <div data-aos="fade-up" data-aos-delay="100"><SectionHeader title={t('title')} /></div>
       <div className="mx-auto grid max-w-[1360px] grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-8">
         {categories.map((c, index) => (
           <div data-aos="zoom-out" data-aos-delay={index * 100 + 200} key={c.title}>
@@ -79,7 +68,7 @@ export default function Categories() {
   )
 }
 
-export function SectionHeader({ title, hideSub, ...aosProps }: { title: string; hideSub?: boolean; [key: string]: any }) {
+export function SectionHeader({ title, hideSub, ...aosProps }: { title: string; hideSub?: boolean; [key: string]: unknown }) {
   return (
     <div {...aosProps} style={{
       display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '32px',
@@ -97,6 +86,7 @@ export function SectionHeader({ title, hideSub, ...aosProps }: { title: string; 
 }
 
 function ViewAllLink() {
+  const t = useTranslations('Common')
   const [hov, setHov] = useState(false)
   return (
     <a
@@ -109,7 +99,7 @@ function ViewAllLink() {
         transition: 'gap 0.2s',
       }}
     >
-      View all <span>→</span>
+      {t('viewAll')} <span>→</span>
     </a>
   )
 }
@@ -120,7 +110,7 @@ function CategoryCard({
   count,
   bg,
   iconColor,
-}: typeof categories[0]) {
+}: { icon: typeof categoryStyles[number]['icon']; title: string; count: string; bg: string; iconColor: string }) {
   const [hov, setHov] = useState(false);
 
   return (

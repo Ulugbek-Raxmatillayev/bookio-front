@@ -1,0 +1,247 @@
+{
+  "Metadata": {"title": "Abron | Universal bron qilish", "description": "O‘zbekistondagi xizmatlarni bir joyda bron qiling."},
+  "Navigation": {"brand": "Universal bron qilish", "statusButton": "So‘rov holati", "stadiums": "Stadionlar", "restaurants": "Restoranlar", "dentistry": "Stomatologiya", "gym": "Sport zallari", "beauty": "Go‘zallik", "login": "Kirish",  "register": "Ro'yxatdan o'tish", "profile": "Profil", "dashboard": "Boshqaruv paneli"},
+  "LocaleSwitcher": {"label": "Tilni tanlang", "uz": "🇺🇿 O‘zbek", "en": "🇬🇧 English", "ru": "🇷🇺 Русский"},
+  "Hero": {"badge": "O‘zbekiston bo‘ylab 100 dan ortiq xizmat", "titleStart": "Istalgan vaqtda,", "titleHighlight": "istalgan joyni", "titleEnd": "bron qiling", "description": "Stadionlar, restoranlar, stomatologiya, sport zallari va 100 dan ortiq xizmat bir joyda.", "location": "Manzil", "locationPlaceholder": "Qayerga?", "category": "Kategoriya", "categoryPlaceholder": "Istalgan xizmat", "dateTime": "Sana va vaqt", "dateTimePlaceholder": "Bugun, 19:00", "search": "Qidirish", "football": "Futbol", "sushi": "Sushi", "checkup": "Ko‘rik", "haircut": "Soch olish"},
+  "Auth": {"chooseRole": "Kim bo‘lib kiryapsiz?", "chooseRoleDescription": "Davom etish uchun rolingizni tanlang.", "user": "Foydalanuvchi", "staff": "Xodim", "partner": "Hamkor", "userDescription": "Bronlarni toping va boshqaring", "staffDescription": "Ish joyingiz boshqaruv paneli", "partnerDescription": "Biznesingizni boshqaring", "welcome": "Xush kelibsiz", "signInAs": "{role} sifatida kiring", "changeRole": "Rolni o‘zgartirish", "phone": "Telefon raqami", "login": "Login", "password": "Parol", "signIn": "Kirish", "registerPrompt": "Hisobingiz yo‘qmi?", "register": "Ro‘yxatdan o‘tish", "phoneRequired": "9 xonali telefon raqamini kiriting.", "credentialsRequired": "Login va parolni kiriting.", "loginFailed": "Kirish amalga oshmadi. Ma’lumotlarni tekshirib, qayta urinib ko‘ring.", "roleStep": "Rol", "typeStep": "Turi", "detailsStep": "Ma’lumotlar", "phoneStep": "Telefon", "verifyStep": "Tasdiqlash", "createYourAccount": "Hisob yarating", "registerRoleDescription": "Book.io’dan qanday foydalanishingizni tanlang.", "registerUserDescription": "Xizmatlarni bron qiling va bronlaringizni boshqaring", "organization": "Tashkilot", "organizationDescription": "Biznesingizni joylashtiring va boshqaring", "enterPhone": "Telefon raqamingizni kiriting", "phoneDescription": "Hisobingizni tasdiqlash uchun undan foydalanamiz.", "verifyPhone": "Raqamni tasdiqlang", "verificationDescription": "{phone} raqamiga yuborilgan kodni kiriting. Hozircha 123456 dan foydalaning.", "verificationCode": "Tasdiqlash kodi", "verificationFailed": "Tasdiqlash amalga oshmadi. Hozircha 123456 kodidan foydalaning.", "completeProfile": "Profilingizni to‘ldiring", "profileDescription": "Hisob yaratishni yakunlash uchun ma’lumotlaringizni kiriting.", "fullName": "To‘liq ism", "firstName": "Ism", "lastName": "Familiya", "profileImage": "Profil rasmi", "organizationType": "Tashkilotingiz turi qanday?", "organizationTypeDescription": "Mos keladigan barcha kategoriyalarni tanlang.", "orgTypes": {"stadium": "Stadion", "restaurant": "Restoran", "hotel": "Mehmonxona", "dental": "Stomatologiya", "beauty": "Go‘zallik", "entertainment": "Ko‘ngilochar"}, "businessDetails": "Biznes ma’lumotlari", "businessDetailsDescription": "Mijozlarga tashkilotingiz haqida aytib bering.", "organizationName": "Tashkilot nomi", "managerName": "Menejerning to‘liq ismi", "ceoCode": "Rahbar kodi", "descriptionUz": "Tavsif (UZ)", "descriptionRu": "Tavsif (RU)", "organizationReview": "Tekshiring va yarating", "organizationReviewDescription": "Tashkilotingiz yuborishga tayyor.", "readyToRegister": "Barchasi tayyor", "organizationReviewNote": "Ro‘yxatdan o‘tgandan so‘ng tashkilotingiz ma’lumotlarini ko‘rib chiqamiz.", "back": "Ortga", "continue": "Davom etish", "verify": "Tasdiqlash", "createAccount": "Hisob yaratish", "loginPrompt": "Hisobingiz bormi?", "registrationFailed": "Ro‘yxatdan o‘tish amalga oshmadi. Qayta urinib ko‘ring."},
+  "Dashboard": {"sidebar": {"dashboard": "Boshqaruv paneli", "myBookings": "Mening bronlarim", "favorites": "Sevimlilar", "profileSettings": "Profil sozlamalari", "notifications": "Bildirishnomalar", "organizations": "Tashkilotlar", "bookings": "Bronlar", "staffManagement": "Xodimlar boshqaruvi", "revenueAnalytics": "Daromad va tahlil", "settings": "Sozlamalar", "businessOwner": "Biznes egasi", "business": "Biznes", "active": "Faol", "logout": "Chiqish"}, "topbar": {"search": "Istalgan narsani qidiring...", "notifications": "Bildirishnomalar", "viewAllNotifications": "Barcha bildirishnomalarni ko‘rish", "newBooking": "Sushi House uchun yangi bron", "paymentReceived": "Alex K. dan to‘lov qabul qilindi", "staffInviteAccepted": "Xodim taklifni qabul qildi", "bookingCancelled": "Mijoz bronni bekor qildi", "twoMinutesAgo": "2 daqiqa oldin", "fifteenMinutesAgo": "15 daqiqa oldin", "oneHourAgo": "1 soat oldin", "threeHoursAgo": "3 soat oldin", "profile": "Profil", "settings": "Sozlamalar", "logout": "Chiqish"}, "user": {"title": "Boshqaruv paneli", "home": "Bosh sahifa", "welcome": "Xush kelibsiz, Alex!", "totalBookings": "Jami bronlar", "activeBookings": "Faol bronlar", "upcoming": "Kutilayotgan", "completed": "Yakunlangan", "cancelled": "Bekor qilingan", "totalSpent": "Jami xarajat", "bookNow": "Hozir bron qilish", "viewAllBookings": "Barcha bronlarni ko‘rish", "viewAll": "Barchasini ko‘rish", "recentBookings": "So‘nggi bronlar", "recentBookingsDescription": "Xizmatlar bo‘yicha so‘nggi bronlaringiz", "service": "Xizmat", "date": "Sana", "time": "Vaqt", "status": "Holat", "price": "Narx", "action": "Amal", "nextBooking": "Keyingi bron", "viewDetails": "Tafsilotlarni ko‘rish", "recommendedServices": "Tavsiya etilgan xizmatlar", "hot": "Ommabop", "new": "Yangi", "recommendations": {"yoga": "Yoga mashg‘uloti", "hair": "Soch turmaklash", "pool": "Basseynga kirish", "dental": "Tish tozalash"}}, "business": {"title": "Biznes boshqaruv paneli", "home": "Bosh sahifa", "business": "Biznes", "dashboard": "Boshqaruv paneli", "today": "Bugun", "thisWeek": "Shu hafta", "thisMonth": "Shu oy", "thisYear": "Shu yil", "daily": "Kunlik", "weekly": "Haftalik", "monthly": "Oylik", "yearly": "Yillik", "exportReport": "Hisobotni yuklash", "totalOrganizations": "Jami tashkilotlar", "totalRevenue": "Jami daromad", "totalBookings": "Jami bronlar", "activeListings": "Faol e’lonlar", "revenueTrend": "Daromad dinamikasi", "dailyRevenue": "Kunlik daromad, UZS", "revenue": "Daromad", "bookingsByTime": "Vaqt bo‘yicha bronlar", "peakHours": "Bugungi eng band soatlar", "versusYesterday": "+8% kechagiga nisbatan", "bookings": "Bronlar", "recentBookings": "So‘nggi bronlar", "allOrganizationsDescription": "Barcha tashkilotlar bo‘yicha", "allOrganizations": "Barcha tashkilotlar", "allStatuses": "Barcha holatlar", "upcoming": "Kutilayotgan", "completed": "Yakunlangan", "cancelled": "Bekor qilingan", "organization": "Tashkilot", "service": "Xizmat", "customer": "Mijoz", "date": "Sana", "time": "Vaqt", "status": "Holat", "action": "Amal", "manage": "Boshqarish", "topOrganization": "Eng yaxshi tashkilot", "mostBooked": "Eng ko‘p bron qilingan", "busiestTime": "Eng band vaqt", "averageRating": "O‘rtacha reyting", "revenueShare": "Daromadning 52%", "bookingsThisWeek": "Bu hafta 24 ta bron", "averageBookings": "O‘rtacha 42 ta bron", "reviews": "127 ta sharh"}, "staff": {"title": "Xodimlar boshqaruvi", "home": "Bosh sahifa", "business": "Biznes", "totalStaff": "Jami xodimlar", "active": "Faol", "inactive": "Nofaol", "pending": "Kutilmoqda", "pendingInvites": "Kutilayotgan takliflar", "searchStaff": "Xodimlarni qidirish...", "allRoles": "Barcha rollar", "allOrganizations": "Barcha tashkilotlar", "admin": "Administrator", "manager": "Menejer", "staff": "Xodim", "addStaff": "Xodim qo‘shish", "name": "Ism", "fullName": "To‘liq ism", "email": "Email", "role": "Rol", "organization": "Tashkilot", "status": "Holat", "joined": "Qo‘shilgan sana", "actions": "Amallar", "edit": "Tahrirlash", "resend": "Qayta yuborish", "addTeamMember": "Jamoa a’zosini qo‘shish", "inviteDescription": "Tashkilotingizga yangi xodimni taklif qiling", "nameExample": "masalan, Amir Karimov", "emailExample": "masalan, amir@company.com", "assignedOrganization": "Biriktirilgan tashkilot", "password": "Parol", "passwordHint": "Avtomatik yaratiladi yoki qo‘lda belgilanadi", "generate": "Yaratish", "cancel": "Bekor qilish", "sendInvite": "Taklif yuborish"}},
+  "Footer": {
+    "description": "Markaziy Osiyo bo'ylab stadionlar, restoranlar, klinikalar, sport zallari, go'zallik salonlari va 100 dan ortiq xizmatlarni bron qilish uchun yagona platforma.",
+    "company": "Kompaniya",
+    "services": "Xizmatlar",
+    "support": "Yordam",
+    "copyright": "© 2026 Omnibook. Barcha huquqlar himoyalangan.",
+    "links": {
+      "about": "Biz haqimizda",
+      "careers": "Vakansiyalar",
+      "blog": "Blog",
+      "press": "Matbuot",
+      "stadiums": "Stadionlar",
+      "restaurants": "Restoranlar",
+      "dentistry": "Stomatologiya",
+      "gym": "Sport zallari",
+      "beauty": "Go'zallik",
+      "spa": "SPA",
+      "helpCenter": "Yordam markazi",
+      "contact": "Biz bilan bog'lanish",
+      "privacy": "Maxfiylik siyosati",
+      "terms": "Foydalanish shartlari"
+    }
+  },
+  "Common": {"viewAll": "Barchasini ko‘rish"},
+  "Marketing": {"categories": {"title": "Kategoriyalar", "items": [{"title":"Stadionlar","count":"12 ta joy"},{"title":"Restoranlar","count":"48 ta joy"},{"title":"Stomatologiya","count":"19 ta joy"},{"title":"Sport zallari","count":"23 ta joy"},{"title":"Go‘zallik","count":"35 ta joy"},{"title":"Tadbirlar","count":"8 ta joy"},{"title":"Mehmonxonalar","count":"31 ta joy"}]}},
+  "HowItWorks": {
+    "badge": "Oddiy jarayon",
+    "title": "Qanday ishlaydi",
+    "description": "Joyingizni atigi 3 ta oddiy qadamda band qiling",
+    "steps": {
+      "search": {
+        "number": "01",
+        "title": "Qidiring",
+        "subtitle": "O'zingizga mos joyni toping",
+        "description": "Stadionlar, restoranlar, salonlar, sport zallari va 1200 dan ortiq xizmatlarni ko'rib chiqing. Joylashuv, sana yoki xizmat turi bo'yicha filtrlash mumkin."
+      },
+      "time": {
+        "number": "02",
+        "title": "Vaqtni tanlang",
+        "subtitle": "Sana va vaqtni belgilang",
+        "description": "Bo'sh vaqtlarni real vaqtda ko'ring, o'zingizga qulay vaqtni tanlang va bron qilishdan oldin narxlarni tekshiring."
+      },
+      "confirm": {
+        "number": "03",
+        "title": "Tasdiqlang",
+        "subtitle": "Bron darhol tasdiqlanadi",
+        "description": "Bir necha soniyada bron qiling. SMS va elektron pochta orqali barcha ma'lumotlar bilan tasdiqlash xabarini darhol qabul qilasiz."
+      }
+    }
+  },
+  "Listings": {
+    "title": "Ommabop joylar",
+    "bookNow": "Band qilish",
+    "perHour": "/ soat",
+    "reviews": "ta sharh",
+    "venues": {
+      "stadium": {
+        "name": "Milliy stadion",
+        "location": "Toshkent, Yunusobod",
+        "tag": "Stadion"
+      },
+      "garden": {
+        "name": "Sakura Garden",
+        "location": "Toshkent, Chilonzor",
+        "tag": "Bog'"
+      },
+      "dentistry": {
+        "name": "SmilePro Dental",
+        "location": "Toshkent, Mirzo Ulug'bek",
+        "tag": "Stomatologiya"
+      },
+      "events": {
+        "name": "Theatre Avenue",
+        "location": "Toshkent, Mirobod",
+        "tag": "Tadbirlar"
+      }
+    }
+  },
+  "Pricing": {
+    "title": "O'zingizga mos tarifni tanlang",
+    "description": "Joy egalari va bizneslar uchun. Yashirin to'lovlarsiz, istalgan vaqtda bekor qilishingiz mumkin.",
+
+    "popular": "⭐ Eng ommabop",
+
+    "comingSoon": {
+      "badge": "Tez orada",
+      "title": "TEZ KUNDA",
+      "description": "Tarif rejalarimiz hozir ishlab chiqilmoqda. Har qanday biznes uchun moslashuvchan va kuchli imkoniyatlarga ega rejalarni tayyorlamoqdamiz."
+    },
+
+    "plans": {
+      "basic": {
+        "name": "Boshlang'ich",
+        "price": "Bepul",
+        "subtitle": "Boshlash uchun ideal",
+        "cta": "Boshlash",
+        "features": [
+          "3 tagacha obyekt joylash",
+          "Oddiy bron boshqaruvi",
+          "Email xabarnomalari",
+          "Mijozlar sharhlari",
+          "Standart qo'llab-quvvatlash"
+        ]
+      },
+
+      "pro": {
+        "name": "Pro",
+        "price": "$29",
+        "priceSub": "/oy",
+        "subtitle": "Rivojlanayotgan bizneslar uchun",
+        "cta": "Bepul sinab ko'rish",
+        "features": [
+          "Cheksiz obyektlar",
+          "Kengaytirilgan analitika",
+          "SMS va Email xabarnomalari",
+          "Qidiruvda ustuvor ko'rinish",
+          "Shaxsiy bron sahifasi",
+          "24/7 ustuvor qo'llab-quvvatlash"
+        ]
+      },
+
+      "enterprise": {
+        "name": "Korporativ",
+        "price": "Kelishilgan",
+        "subtitle": "Yirik tashkilotlar uchun",
+        "cta": "Biz bilan bog'laning",
+        "features": [
+          "Pro tarifidagi barcha imkoniyatlar",
+          "Shaxsiy menejer",
+          "API va integratsiyalar",
+          "White-label yechim",
+          "SLA kafolati",
+          "Maxsus shartnomalar"
+        ]
+      }
+    }
+  },
+  "Testimonials": {
+    "badge": "⭐ Minglab foydalanuvchilar ishonadi",
+    "title": "Foydalanuvchilarimiz fikrlari",
+    "description": "Markaziy Osiyo bo'ylab joy egalari va mijozlarning haqiqiy fikrlari.",
+
+    "items": {
+      "aziza": {
+        "name": "Aziza Karimova",
+        "role": "Fitnes murabbiyi, Toshkent",
+        "quote": "Universal Booking mijozlarimni qabul qilish jarayonini butunlay o'zgartirdi. Oldin kuniga ikki soat qo'ng'iroqlarga ketar edi, endi esa hammasini atigi o'n daqiqada boshqaraman."
+      },
+      "jasur": {
+        "name": "Jasur Toshmatov",
+        "role": "Restoran egasi, Samarqand",
+        "quote": "Platformadan foydalanganimizning birinchi oyidayoq bronlar soni ikki barobar oshdi. Mijozlarimiz istalgan vaqtda qo'ng'iroqsiz stol band qila olishi juda qulay."
+      },
+      "malika": {
+        "name": "Malika Yusupova",
+        "role": "Go'zallik saloni menejeri, Buxoro",
+        "quote": "Bir zumda tasdiqlash funksiyasi ishimizni ancha osonlashtirdi. Endi ikki marta bron qilish yoki uchrashuvlarni o'tkazib yuborish muammosi yo'q."
+      }
+    }
+  },
+  "WhyChooseUs": {
+    "title": "Nima uchun Book.io?",
+    "description": "Platformamiz joy egalari va mijozlar foydalanishni yoqtiradigan tarzda yaratilgan.",
+
+    "features": {
+      "securePayments": {
+        "title": "Xavfsiz to'lovlar",
+        "description": "Barcha to'lovlar bank darajasidagi SSL shifrlash bilan himoyalangan. Karta, elektron hamyon yoki joyida to'lov orqali ishonch bilan to'lang."
+      },
+      "instantConfirmation": {
+        "title": "Bir zumda tasdiqlash",
+        "description": "Kutishga hojat yo'q. Bron tugashi bilan SMS va email orqali darhol tasdiqnoma olasiz."
+      },
+      "support": {
+        "title": "24/7 qo'llab-quvvatlash",
+        "description": "Qo'llab-quvvatlash jamoamiz kunu tun ishlaydi va barcha savollar, o'zgartirishlar yoki bekor qilishlarda yordam beradi."
+      },
+      "bestPrice": {
+        "title": "Eng yaxshi narx kafolati",
+        "description": "Boshqa joyda arzonroq narx topdingizmi? Biz o'sha narxni taklif qilamiz. Platformamiz sizga har doim eng maqbul narxni taqdim etadi."
+      }
+    }
+  },
+  "AppCTA": {
+    "badge": "Mobil ilova mavjud",
+    "title": "Band qilishga tayyormisiz?",
+    "title2": "Mobil ilovamizni yuklab oling",
+    "description": "Istalgan xizmatni istalgan vaqtda telefoningiz orqali bron qiling. iOS va Android uchun oflayn qo'llab-quvvatlash bilan mavjud.",
+
+    "appStore": {
+      "line1": "Yuklab oling",
+      "line2": "App Store"
+    },
+
+    "googlePlay": {
+      "line1": "Yuklab oling",
+      "line2": "Google Play"
+    },
+
+    "phone": {
+      "search": "Joylarni qidirish...",
+      "bookNow": "Bron qilish",
+
+      "stadium": {
+        "name": "Milliy stadion",
+        "location": "⭐ 4.8 · Toshkent"
+      },
+
+      "dentistry": {
+        "name": "SmilePro Dental",
+        "location": "⭐ 4.8 · Toshkent"
+      },
+
+      "restaurant": {
+        "name": "Sakura Garden",
+        "location": "⭐ 4.8 · Toshkent"
+      }
+    }
+  },
+  "BookingsPage": {"title": "Bronlar", "home": "Bosh sahifa", "business": "Biznes", "dashboard": "Bosh sahifa", "bookings": "Bronlar", "recentBookings": "So‘ngi bronlar", "allBookings": "Barcha bronlar", "allStatuses": "Barcha statuslar", "upcoming": "Kelmoqda", "completed": "Yakunlangan", "cancelled": "Bekor qilingan", "organization": "Tashkilot", "service": "Xizmat", "customer": "Mijoz", "date": "Sana", "time": "Vaqt", "status": "Status", "action": "Amal", "manage": "Boshqarish", "topBooking": "Eng yaxshi bron", "mostBooked": "Eng ko‘p bronlangan", "busiestTime": "Eng yuklangan vaqt", "averageRating": "O‘rtacha reyting", "revenueShare": "52% daromad", "bookingsThisWeek": "24 ta bron bu haftada", "averageBookings": "O‘rtacha 42 ta bron", "reviews": "127 ta sharh"},
+  "BussinessProcess": {
+    "partnerRequestTitle": "Sheriklik so‘rovi",
+    "partnerRequestDesc": "So‘rovingiz ko‘rib chiqilmoqda, iltimos kuting.",
+    "so‘rovYuborildi": "So‘rov yuborildi",
+    "adminTekshiryapti": "Admin tekshirmoqda",
+    "qabulQilindi": "Qabul qilindi",
+    "inProgress": "jarayonda",
+    "step1Desc": "So‘rovingiz muvaffaqiyatli yuborildi",
+    "step2Desc": "Admin tomonidan tekshirilmoqda",
+    "step3Desc": "Sizga ruxsat berildi!",
+    "stepPending": "Kutilmoqda...",
+    "credentialsTitle": "Sizning maʼlumotlaringiz",
+    "saveCredentials": "Iltimos, ushbu maʼlumotlarni saqlab qo‘ying!",
+    "rejectedTitle": "So‘rov rad etildi",
+    "rejectedDesc": "Afsuski, sizning sheriklik so‘rovingiz qabul qilinmadi. Qayta urinib ko‘ring.",
+    "tryAgain": "Qayta ro‘yxatdan o‘tish",
+    "goToDashboard": "Dashboardga o‘tish",
+    "btnText": "Bosh sahifaga qaytish"
+  }
+}

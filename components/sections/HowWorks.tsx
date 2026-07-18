@@ -2,43 +2,56 @@
 import { Calendar, Search } from 'lucide-react'
 import { useState } from 'react'
 import { GiConfirmed } from 'react-icons/gi'
+import { useTranslations } from 'next-intl'
+import { IconType } from 'react-icons'
 
-const steps = [
-    {
-        num: '01',
-        emoji: Search,
-        title: 'Search',
-        sub: 'Find your perfect venue',
-        desc: 'Browse 1,200+ venues across stadiums, restaurants, salons, gyms and more. Filter by location, date, or service type.',
-        color: '#DBEAFE',
-        accent: '#2B7AEC',
-        iconColor: '#2882ff',
-    },
-    {
-        num: '02',
-        emoji: Calendar,
-        title: 'Choose Time',
-        sub: 'Pick your date and hour',
-        desc: 'See real-time availability, choose a time slot that works for you, and review all pricing details before you commit.',
-        color: '#D1FAE5',
-        accent: '#27AE60',
-        iconColor: '#F59E0B',
-    },
-    {
-        num: '03',
-        emoji: GiConfirmed,
-        title: 'Confirm',
-        sub: 'Instant booking confirmation',
-        desc: 'Complete your booking in seconds. Receive an instant confirmation via SMS and email with all your booking details.',
-        color: '#EDE9FE',
-        accent: '#7C3AED',
-        iconColor: '#00df13',
-    },
-]
+export interface StepType {
+    num: string | number
+    emoji: IconType
+    title: string
+    sub: string
+    desc: string
+    color: string
+    accent: string
+    iconColor: string
+}
 
 export default function HowItWorks() {
+    const t = useTranslations("HowItWorks");
+    const steps = [
+        {
+            num: t("steps.search.number"),
+            emoji: Search,
+            title: t("steps.search.title"),
+            sub: t("steps.search.subtitle"),
+            desc: t("steps.search.description"),
+            color: "#DBEAFE",
+            accent: "#2B7AEC",
+            iconColor: "#2882ff",
+        },
+        {
+            num: t("steps.time.number"),
+            emoji: Calendar,
+            title: t("steps.time.title"),
+            sub: t("steps.time.subtitle"),
+            desc: t("steps.time.description"),
+            color: "#D1FAE5",
+            accent: "#27AE60",
+            iconColor: "#F59E0B",
+        },
+        {
+            num: t("steps.confirm.number"),
+            emoji: GiConfirmed,
+            title: t("steps.confirm.title"),
+            sub: t("steps.confirm.subtitle"),
+            desc: t("steps.confirm.description"),
+            color: "#EDE9FE",
+            accent: "#7C3AED",
+            iconColor: "#00df13",
+        },
+    ];
     return (
-        <section  style={{ backgroundColor: '#F8FAFC', padding: '80px 0' }}>
+        <section style={{ backgroundColor: '#F8FAFC', padding: '80px 0' }}>
             <div data-aos="fade-up" data-aos-delay="100" style={{ maxWidth: '1440px', margin: '0 auto', padding: '0 40px' }}>
                 {/* Header */}
                 <div data-aos="fade-up" data-aos-delay="200" style={{ textAlign: 'center', marginBottom: '60px' }}>
@@ -46,13 +59,13 @@ export default function HowItWorks() {
                         display: 'inline-flex', alignItems: 'center', gap: '8px',
                         backgroundColor: '#EEF2FF', borderRadius: '30px', padding: '6px 16px', marginBottom: '20px',
                     }}>
-                        <span data-aos="fade-up" data-aos-delay="400" style={{ fontSize: '13px', fontWeight: 600, color: '#2B7AEC' }}>Simple process</span>
+                        <span data-aos="fade-up" data-aos-delay="400" style={{ fontSize: '13px', fontWeight: 600, color: '#2B7AEC' }}>{t("badge")}</span>
                     </div>
                     <h2 data-aos="fade-up" data-aos-delay="500" className="text-[24px] md:text-[32px] font-semibold text-[#1A3A6B] m-0 tracking-[-0.8px]">
-                        How it works
+                        {t("title")}
                     </h2>
                     <p data-aos="fade-up" data-aos-delay="600" style={{ fontSize: '18px', color: '#64748B', margin: 0 }}>
-                        Book your spot in just 3 easy steps
+                        {t("description")}
                     </p>
                 </div>
 
@@ -65,8 +78,8 @@ export default function HowItWorks() {
                         {steps.map((step, index) => (
                             <div key={step.num} className="relative">
                                 <StepCard data-aos="zoom-in"
-    data-aos-delay={index * 100}
- {...step} />
+                                    data-aos-delay={index * 100}
+                                    {...step} />
 
                                 {/* Mobile connector */}
                                 {index !== steps.length - 1 && (
@@ -81,7 +94,7 @@ export default function HowItWorks() {
     )
 }
 
-function StepCard({ num, emoji, title, sub, desc, color, accent, iconColor }: typeof steps[0]) {
+function StepCard({ num, emoji, title, sub, desc, color, accent, iconColor }: StepType) {
     const [hov, setHov] = useState(false)
 
     return (

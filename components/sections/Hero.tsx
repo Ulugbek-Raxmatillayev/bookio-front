@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import {useTranslations} from 'next-intl'
 import { MapPin, Search, Calendar } from 'lucide-react'
 import { MdStadium } from 'react-icons/md'
 import { BiSushi } from 'react-icons/bi'
@@ -9,14 +10,11 @@ import { CgGym } from 'react-icons/cg'
 import { PiHairDryer } from 'react-icons/pi'
 import { LiaToothSolid } from 'react-icons/lia'
 
-const QUICK_TAGS = [
-    { icon: MdStadium, iconColor: '#16A34A', label: 'Football' },
-    { icon: BiSushi, iconColor: '#D97706', label: 'Sushi' },
-    { icon: LiaToothSolid, iconColor: '#2563EB', label: 'Checkup' },
-    { icon: PiHairDryer, iconColor: '#EA580C', label: 'Haircut' },
-]
-
 export default function Hero() {
+    const t = useTranslations('Hero')
+    const quickTags = [
+        { icon: MdStadium, iconColor: '#16A34A', label: t('football') }, { icon: BiSushi, iconColor: '#D97706', label: t('sushi') }, { icon: LiaToothSolid, iconColor: '#2563EB', label: t('checkup') }, { icon: PiHairDryer, iconColor: '#EA580C', label: t('haircut') },
+    ]
     const [location, setLocation] = useState('')
     const [category, setCategory] = useState('')
     const [dateTime, setDateTime] = useState('')
@@ -41,7 +39,7 @@ export default function Hero() {
                     }}>
                         <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#27AE60', display: 'inline-block' }} />
                         <span style={{ fontSize: '13px', color: '#2B7AEC', fontWeight: 600, letterSpacing: '0.2px' }}>
-                            100+ services available across Uzbekistan
+                            {t('badge')}
                         </span>
                     </div>
 
@@ -51,9 +49,9 @@ export default function Hero() {
                         lineHeight: 1.12, margin: '0 0 20px', letterSpacing: '-1.2px',
                         maxWidth: '680px',
                     }}>
-                        Book any time,{' '}
+                        {t('titleStart')}{' '}
                         <span data-aos-delay="300" data-aos="fade-up" style={{ color: '#2B7AEC', position: 'relative', display: 'inline-block' }}>
-                            any place
+                            {t('titleHighlight')}
                             <svg viewBox="0 0 200 10" style={{ position: 'absolute', bottom: '-8px', left: 0, width: '100%', height: '10px', overflow: 'visible' }}>
                                 <path d="M3 7 Q50 2 100 7 Q150 12 197 5" fill="none" stroke="#27AE60" strokeWidth="3" strokeLinecap="round" />
                             </svg>
@@ -62,8 +60,7 @@ export default function Hero() {
 
                     {/* Subtitle */}
                     <p data-aos-delay="400" data-aos="fade-up" className="mx-auto mt-5 max-w-2xl text-base text-slate-600 md:text-lg">
-                        Stadiums, restaurants, dentistry, gyms, and 100+ services in one
-                        place.
+                        {t('description')}
                     </p>
                 </div>
 
@@ -80,14 +77,14 @@ export default function Hero() {
                             <MapPin className="h-5 w-5 shrink-0 text-[color:var(--brand-blue)]" />
                             <div className="min-w-0 flex-1">
                                 <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                                    Location
+                                    {t('location')}
                                 </div>
                                 <input
                                     type="text"
                                     value={location}
                                     onChange={(e) => setLocation(e.target.value)}
                                     className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
-                                    placeholder="Where to?"
+                                    placeholder={t('locationPlaceholder')}
                                 />
                             </div>
                         </label>
@@ -97,14 +94,14 @@ export default function Hero() {
                             <Search className="h-5 w-5 shrink-0 text-[color:var(--brand-blue)]" />
                             <div className="min-w-0 flex-1">
                                 <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                                    Category
+                                    {t('category')}
                                 </div>
                                 <input
                                     type="text"
                                     value={category}
                                     onChange={(e) => setCategory(e.target.value)}
                                     className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
-                                    placeholder="Any service"
+                                    placeholder={t('categoryPlaceholder')}
                                 />
                             </div>
                         </label>
@@ -114,14 +111,14 @@ export default function Hero() {
                             <Calendar className="h-5 w-5 shrink-0 text-[color:var(--brand-blue)]" />
                             <div className="min-w-0 flex-1">
                                 <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                                    Date & Time
+                                    {t('dateTime')}
                                 </div>
                                 <input
                                     type="text"
                                     value={dateTime}
                                     onChange={(e) => setDateTime(e.target.value)}
                                     className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
-                                    placeholder="Today, 7:00 PM"
+                                    placeholder={t('dateTimePlaceholder')}
                                     onFocus={(e) => {
                                         if (!e.target.value) {
                                             e.target.type = 'datetime-local'
@@ -144,14 +141,14 @@ export default function Hero() {
                             className="mt-1 inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-[color:#27ae60] px-8 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(39,174,96,0.35)] transition-all hover:scale-[1.02] hover:shadow-[0_12px_30px_rgba(39,174,96,0.45)] active:scale-[0.98] md:mt-0 md:rounded-full"
                         >
                             <Search className="h-4 w-4" />
-                            Search
+                            {t('search')}
                         </button>
                     </div>
                 </form>
 
                 {/* Quick Tags */}
                 <div data-aos-delay="1000" data-aos="fade-up" className="mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-2">
-                    {QUICK_TAGS.map((tag) => (
+                    {quickTags.map((tag) => (
                         <button
                             data-aos-delay="1100" data-aos="fade-up"                
                             key={tag.label}

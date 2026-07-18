@@ -1,4 +1,4 @@
-export type AccountRole = 'user' | 'organization' | null;
+export type AccountRole = 'user' | 'staff' | 'partner' | 'organization' | null;
 
 export const AUTH_SESSION_KEY = 'bookio-auth-session';
 
@@ -8,15 +8,21 @@ export interface AuthSession {
 }
 
 export function getDashboardPath(role: AccountRole) {
-  if (role === 'organization') {
+  if (role === 'partner' || role === 'organization') {
     return '/bussiness/dashboard';
+  }
+
+  if (role === 'staff') {
+    return '/bussiness/staffmanagement';
   }
 
   return '/dashboard';
 }
 
 export function getAccountButtonLabel(role: AccountRole) {
-  return role === 'organization' ? 'Dashboard' : 'Profile';
+  return role === 'partner' || role === 'organization' || role === 'staff'
+    ? 'Dashboard'
+    : 'Profile';
 }
 
 export function getStoredAuthSession(): AuthSession {
@@ -33,7 +39,12 @@ export function getStoredAuthSession(): AuthSession {
 
     const parsed = JSON.parse(raw) as Partial<AuthSession>;
 
-    if (parsed.role === 'user' || parsed.role === 'organization') {
+    if (
+      parsed.role === 'user' ||
+      parsed.role === 'staff' ||
+      parsed.role === 'partner' ||
+      parsed.role === 'organization'
+    ) {
       return { isAuthenticated: true, role: parsed.role };
     }
   } catch {
@@ -49,7 +60,7 @@ export function saveAuthSession(role: AccountRole) {
   }
 
   const session = {
-    isAuthenticated: role === 'user' || role === 'organization',
+    isAuthenticated: role !== null,
     role,
   };
 
