@@ -1,19 +1,10 @@
-'use client';
-
-import Footer from "@/components/layouts/Footer";
-import Navbar from "@/components/layouts/Navbar";
-import { CurrentUserProvider } from "@/components/providers/CurrentUserProvider";
-import { usePathname } from "next/navigation";
+import { NextIntlClientProvider } from "next-intl";
+import PubliicShell from "./PubliicShell";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-    const pathname = usePathname();
-    const showNavbar = pathname === "/";
-
     return (
-        <CurrentUserProvider>
-            {showNavbar && <Navbar />}
-            {children}
-            <Footer />
-        </CurrentUserProvider>
+        <NextIntlClientProvider>
+            <PubliicShell>{children}</PubliicShell>
+        </NextIntlClientProvider>
     );
 }
